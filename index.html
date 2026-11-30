@@ -1961,20 +1961,7 @@ const puzzle = {
     });
   }
 };
-setAdmin(f) {
-    this.isAdmin = f;
-    document.body.classList.toggle("is-admin", f);
-    document.getElementById("adminLoginBtn").style.display = f ? "none" : "inline-block";
-    if (!f && document.getElementById("xmas")?.classList.contains("on")) {
-      const firstTab = document.querySelector('nav button[data-p="a"]');
-      if (firstTab) firstTab.click();
-    }
-    if (typeof xmasPost !== "undefined") xmasPost.render();
-  },
-```[cite: 5]
 
-2. 回到 `const app = { ... };` 裡面，把原本的 `setAdmin(f)` 替換成下面這段（包含登出時自動切回「活動紀錄」分頁與重繪 `xmasPost`）：
-```javascript
   setAdmin(f) {
     this.isAdmin = f;
     document.body.classList.toggle("is-admin", f);
