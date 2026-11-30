@@ -682,7 +682,16 @@ data: null, isAdmin: false, activeHouse: null, activeSpotId: null, tempPhotos: [
     else if (pwd !== null) alert("密碼錯誤！");
   },
   logout() { this.setAdmin(false); sessionStorage.removeItem("magic_admin"); },
-  setAdmin(f) { this.isAdmin = f; document.body.classList.toggle("is-admin", f); document.getElementById("adminLoginBtn").style.display = f ? "none" : "inline-block"; },
+  setAdmin(f) {
+    this.isAdmin = f;
+    document.body.classList.toggle("is-admin", f);
+    document.getElementById("adminLoginBtn").style.display = f ? "none" : "inline-block";
+    if (!f && document.getElementById("xmas")?.classList.contains("on")) {
+      const firstTab = document.querySelector('nav button[data-p="a"]');
+      if (firstTab) firstTab.click();
+    }
+    if (typeof xmasPost !== "undefined") xmasPost.render();
+  },
   async persist() { await StorageAdapter.save(this.data); this.renderAll(); },
   renderAll() { this.renderEvents(); this.renderHouses(); this.renderWizards(); this.renderMap(); },
 // 新增一個輔助函式，確保各種日期格式都能正確轉換為時間戳記進行比較
