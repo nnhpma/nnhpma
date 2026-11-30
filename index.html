@@ -2135,11 +2135,11 @@ const puzzle = {
     if (prev) prev.innerHTML = `<span style="color:var(--gold)">✦ 正在壓縮並上傳至 Cloudinary...</span>`;
     try {
       const compressed = await compressImage(file, 1280, 0.82);
-      this.draftPhoto = await StorageAdapter.uploadDataUrl(compressed, "xmas-mail");
+      this.draftPhoto = await StorageAdapter.uploadDataUrl(compressed, "photos");
       if (prev) prev.innerHTML = `<img src="${app.esc(this.draftPhoto)}" style="max-height:140px;border-radius:6px;border:1px solid var(--gold)">`;
     } catch (err) {
-      console.error(err);
-      alert("照片上傳失敗，請再試一次。");
+      console.error("聖誕郵筒照片上傳錯誤：", err);
+      alert("照片上傳失敗：" + (err.message || "請確認 Cloudinary 設定與網路狀態"));
       if (prev) prev.textContent = "上傳失敗，請重新選擇";
     }
   },
@@ -2172,15 +2172,21 @@ const puzzle = {
           sent: false,
           createdAt: Date.now()
         };
-        if (window.FB && window.FB.db && window.FB.setDoc && window.FB.doc) {
-          await window.FB.setDoc(window.FB.doc(window.FB.db, "xmas_private_cards", code), record);
-        }
         this.privateCards.unshift(record);
         this.saveLocal();
+        let cloudMsg = "";
+        if (window.FB && window.FB.db && window.FB.setDoc && window.FB.doc) {
+          try {
+            await window.FB.setDoc(window.FB.doc(window.FB.db, "xmas_private_cards", code), record);
+          } catch (fbErr) {
+            console.warn("Firestore 寫入私人卡片失敗：", fbErr);
+            cloudMsg = "\n（注意：雲端同步未成功，目前已先存於本機：" + fbErr.message + "）";
+          }
+        }
         app.closeModal();
         this.subTab = "admin_private";
         this.render();
-        alert(`💌 私人卡片已投遞！\n系統產生序號：${code}\n（已存入站長後台，可一鍵複製序號）`);
+        alert(`💌 私人卡片已投遞！\n系統產生序號：${code}${cloudMsg}`);
       } else {
         const id = "xpub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
         const record = {
@@ -2192,19 +2198,22 @@ const puzzle = {
           published: false,
           createdAt: Date.now()
         };
-        if (window.FB && window.FB.db && window.FB.setDoc && window.FB.doc) {
-          await window.FB.setDoc(window.FB.doc(window.FB.db, "xmas_tree_posts", id), record);
-        }
         this.publicPosts.unshift(record);
         this.saveLocal();
+        let cloudMsg = "";
+        if (window.FB && window.FB.db && window.FB.setDoc && window.FB.doc) {
+          try {
+            await window.FB.setDoc(window.FB.doc(window.FB.db, "xmas_tree_posts", id), record);
+          } catch (fbErr) {
+            console.warn("Firestore 寫入聖誕樹投稿失敗：", fbErr);
+            cloudMsg = "\n（注意：雲端同步未成功，目前已先存於本機：" + fbErr.message + "）";
+          }
+        }
         app.closeModal();
         this.subTab = "admin_public";
         this.render();
-        alert("🎄 聖誕樹裝飾投稿已送出並存入後台！");
+        alert(`🎄 聖誕樹裝飾投稿已送出！${cloudMsg}`);
       }
-    } catch (err) {
-      console.error(err);
-      alert("儲存失敗：" + err.message);
     } finally {
       if (btn) { btn.disabled = false; }
     }
