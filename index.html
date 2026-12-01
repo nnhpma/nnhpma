@@ -322,7 +322,7 @@ nav button.admin-only small{display:block}
       <button role="tab" aria-selected="true" data-p="a">活動紀錄<small>Event </small></button>
       <button role="tab" aria-selected="false" data-p="b">巫師檔案<small>Wizard Files</small></button>
       <button role="tab" aria-selected="false" data-p="c">校園巡禮<small>Magic Tour</small></button>
-      <button role="tab" aria-selected="false" data-p="xmas" class="admin-only">聖誕郵筒<small>Xmas Post</small></button>
+      <button role="tab" aria-selected="false" data-p="xmas">聖誕郵筒<small>Xmas Post</small></button>
     </nav>
   </header>
 
@@ -433,8 +433,8 @@ nav button.admin-only small{display:block}
     <div class="spot" id="spotDetail" aria-live="polite"></div>
   </section>
 <section class="page" id="xmas">
-    <h2>聖誕雙郵筒（站長測試區）</h2>
-    <p class="lead fell">Christmas Tree &amp; Owl Post Preview</p>
+    <h2>聖誕雙郵筒(籌備中)</h2>
+    <p class="lead fell">Christmas Tree &amp; Owl Post</p>
     <svg class="orn" viewBox="0 0 160 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h60M98 6h60"/><path d="M80 1l5 5-5 5-5-5z" fill="currentColor"/><circle cx="68" cy="6" r="2"/><circle cx="92" cy="6" r="2"/></svg>
     <div id="xmasWorkspace"></div>
   </section>
@@ -699,10 +699,7 @@ data: null, isAdmin: false, activeHouse: null, activeSpotId: null, tempPhotos: [
     this.isAdmin = f;
     document.body.classList.toggle("is-admin", f);
     document.getElementById("adminLoginBtn").style.display = f ? "none" : "inline-block";
-    if (!f && document.getElementById("xmas")?.classList.contains("on")) {
-      const firstTab = document.querySelector('nav button[data-p="a"]');
-      if (firstTab) firstTab.click();
-    }
+
     if (typeof xmasPost !== "undefined") xmasPost.render();
   },
   async persist() { await StorageAdapter.save(this.data); this.renderAll(); },
@@ -1976,7 +1973,7 @@ const puzzle = {
 };
 
   const xmasPost = {
-  subTab: "mailboxes", // "mailboxes" | "admin_public" | "tree_preview" | "admin_private" | "redeem_test"
+  subTab: "tree_preview", // "mailboxes" | "admin_public" | "tree_preview" | "admin_private" | "redeem_test"
   publicPosts: [],
   privateCards: [],
   draftPhoto: "",
@@ -2066,26 +2063,31 @@ const puzzle = {
     this.render();
   },
 
-  render() {
+ render() {
     const host = document.getElementById("xmasWorkspace");
     if (!host) return;
-    if (!app.isAdmin) {
-      host.innerHTML = `<p style="text-align:center;color:var(--muted)">此分頁目前僅限站長管理模式檢視與測試。</p>`;
-      return;
+
+    // 若非站長卻停留在後台子分頁，自動切回聖誕樹展示
+    if (!app.isAdmin && (this.subTab === "admin_public" || this.subTab === "admin_private")) {
+      this.subTab = "tree_preview";
     }
 
     const hungCount = this.publicPosts.filter((p) => p.published).length;
     host.innerHTML = `
-      <div style="text-align:center;font-size:12px;color:var(--gold);margin-bottom:10px">
-        ✦ 雲端狀態：${app.esc(this.lastCloudStatus)}
-        <button type="button" class="btn btn-sm btn-ghost" style="margin-left:8px;padding:2px 8px;font-size:11px" onclick="xmasPost.forceSync()">重新同步雲端</button>
-      </div>
+      ${app.isAdmin ? `
+        <div style="text-align:center;font-size:12px;color:var(--gold);margin-bottom:10px">
+          ✦ 雲端狀態：${app.esc(this.lastCloudStatus)}
+          <button type="button" class="btn btn-sm btn-ghost" style="margin-left:8px;padding:2px 8px;font-size:11px" onclick="xmasPost.forceSync()">重新同步雲端</button>
+        </div>
+      ` : ""}
       <div class="xmas-tabs">
+        <button type="button" aria-pressed="${this.subTab === "tree_preview"}" onclick="xmasPost.setSubTab('tree_preview')">🎄 魔法聖誕樹（已掛 ${hungCount}）</button>
         <button type="button" aria-pressed="${this.subTab === "mailboxes"}" onclick="xmasPost.setSubTab('mailboxes')">📮 雙郵筒投遞</button>
-        <button type="button" aria-pressed="${this.subTab === "admin_public"}" onclick="xmasPost.setSubTab('admin_public')">🎄 聖誕樹投稿後台（${this.publicPosts.length}）</button>
-        <button type="button" aria-pressed="${this.subTab === "tree_preview"}" onclick="xmasPost.setSubTab('tree_preview')">✨ 聖誕樹預覽（已掛 ${hungCount}）</button>
-        <button type="button" aria-pressed="${this.subTab === "admin_private"}" onclick="xmasPost.setSubTab('admin_private')">💌 私人卡片與序號（${this.privateCards.length}）</button>
-        <button type="button" aria-pressed="${this.subTab === "redeem_test"}" onclick="xmasPost.setSubTab('redeem_test')">🔑 序號領卡測試</button>
+        <button type="button" aria-pressed="${this.subTab === "redeem_test"}" onclick="xmasPost.setSubTab('redeem_test')">🔑 序號領取卡片</button>
+        ${app.isAdmin ? `
+          <button type="button" aria-pressed="${this.subTab === "admin_public"}" onclick="xmasPost.setSubTab('admin_public')">🛠️ 聖誕樹投稿後台（${this.publicPosts.length}）</button>
+          <button type="button" aria-pressed="${this.subTab === "admin_private"}" onclick="xmasPost.setSubTab('admin_private')">🛠️ 私人卡片與序號（${this.privateCards.length}）</button>
+        ` : ""}
       </div>
       <div id="xmasSubBody"></div>
     `;
@@ -2233,9 +2235,11 @@ const puzzle = {
           }
         }
         app.closeModal();
-        this.subTab = "admin_private";
-        this.render();
-        alert(`💌 私人卡片已投遞！\n系統產生序號：${code}${cloudMsg}`);
+     this.subTab = app.isAdmin ? "admin_private" : "mailboxes";
+     this.render();
+     alert(app.isAdmin
+       ? `💌 私人卡片已投遞！\n系統產生序號：${code}${cloudMsg}`
+       : `💌 貓頭鷹已收下你的專屬卡片！\n系統已生成專屬領卡序號，將由聖誕小精靈協助轉交給「${extra}」喔！`);
       } else {
         const id = "xpub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
         const record = {
@@ -2261,10 +2265,10 @@ const puzzle = {
             cloudMsg = "\n（注意：雲端寫入未成功，目前已先存於本機：" + (fbErr.code || fbErr.message) + "）";
           }
         }
-        app.closeModal();
-        this.subTab = "admin_public";
-        this.render();
-        alert(`🎄 聖誕樹裝飾投稿已送出！${cloudMsg}`);
+  app.closeModal();
+     this.subTab = app.isAdmin ? "admin_public" : "tree_preview";
+     this.render();
+     alert(`🎄 聖誕樹裝飾投稿已送出！待站長掛上聖誕樹後就會閃亮登場囉！`);
       }
     } finally {
       if (btn) { btn.disabled = false; }
@@ -2317,7 +2321,7 @@ const puzzle = {
         <span style="font-size:13px;color:var(--muted)">
           ${hungList.length ? `目前聖誕樹上已掛上 ${hungList.length} 顆祝福掛飾，點擊樹上掛飾可查看內容。` : "目前是一棵乾淨的空聖誕樹（尚未掛上任何投稿掛飾）。"}
         </span>
-        <button type="button" class="btn btn-sm" onclick="xmasPost.setSubTab('admin_public')">← 回到投稿後台掛飾</button>
+        ${app.isAdmin ? `<button type="button" class="btn btn-sm" onclick="xmasPost.setSubTab('admin_public')">← 回到投稿後台掛飾</button>` : ""}
       </div>
       <div class="xmas-tree-stage">
         <div class="xmas-tree-canvas">
@@ -2340,9 +2344,9 @@ const puzzle = {
             <div style="font-size:15px;font-weight:700;color:var(--ink)">來自：${app.esc(active.sender)}</div>
             ${active.caption ? `<div style="font-size:12px;color:var(--wax);margin-top:2px">${app.esc(active.caption)}</div>` : ""}
             <p style="margin:10px 0 12px;font-size:14px;line-height:1.6;color:#e6e1ff">${app.esc(active.message)}</p>
-            <button type="button" class="btn btn-sm btn-ghost" onclick="xmasPost.togglePublish('${active.id}')">從聖誕樹取下</button>
+            ${app.isAdmin ? `<button type="button" class="btn btn-sm btn-ghost" onclick="xmasPost.togglePublish('${active.id}')">從聖誕樹取下</button>` : ""}
           ` : `
-            <p style="margin:0;font-size:14px;color:var(--muted)">聖誕樹目前空蕩蕩的，去「聖誕樹投稿後台」把投稿標記為「掛上聖誕樹」，就會出現在樹上囉！</p>
+            <p style="margin:0;font-size:14px;color:var(--muted)">${app.isAdmin ? "聖誕樹目前空蕩蕩的，去「聖誕樹投稿後台」把投稿標記為「掛上聖誕樹」，就會出現在樹上囉！" : "聖誕樹正等待大家投遞祝福掛飾，快到「雙郵筒投遞」掛上你的照片與祝福吧！"}</p>
           `}
         </div>
       </div>
