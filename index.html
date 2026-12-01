@@ -433,8 +433,7 @@ nav button.admin-only small{display:block}
     <div class="spot" id="spotDetail" aria-live="polite"></div>
   </section>
 <section class="page" id="xmas">
-    <h2>聖誕晚宴與傳情郵筒(籌備中)</h2>
-    <p class="lead fell">Christmas Tree &amp; Owl Post</p>
+    <h2>晚宴與傳情郵筒(籌備中)</h2>
     <svg class="orn" viewBox="0 0 160 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h60M98 6h60"/><path d="M80 1l5 5-5 5-5-5z" fill="currentColor"/><circle cx="68" cy="6" r="2"/><circle cx="92" cy="6" r="2"/></svg>
     <div id="xmasWorkspace"></div>
   </section>
@@ -2067,7 +2066,7 @@ const puzzle = {
     const host = document.getElementById("xmasWorkspace");
     if (!host) return;
 
-    // 若非站長卻停留在後台子分頁，自動切回聖誕樹展示
+    // 若非站長卻停留在後台子分頁，自動切回晚宴長桌展示
     if (!app.isAdmin && (this.subTab === "admin_public" || this.subTab === "admin_private")) {
       this.subTab = "tree_preview";
     }
@@ -2137,7 +2136,7 @@ const puzzle = {
     const presets = [
       "願冬夜的星光與溫暖燭火，陪你走過每一段魔法旅程！",
       "聖誕快樂！謝謝你一路上的陪伴與歡笑，新的一年也要閃閃發光。",
-      "把最喜歡的一幕留在聖誕樹上，祝大家佳節愉快、心想事成！"
+      "將最喜歡的一幕留下回憶，祝大家佳節愉快、心想事成！"
     ];
     const randomPreset = presets[Math.floor(Math.random() * presets.length)];
 
@@ -2260,7 +2259,7 @@ const puzzle = {
             this.lastCloudStatus = "已同步 Firestore 雲端";
             cloudMsg = "\n✦ 已同步儲存至雲端（xmas_tree_posts）";
           } catch (fbErr) {
-            console.warn("Firestore 寫入聖誕樹投稿失敗：", fbErr);
+            console.warn("Firestore 寫入晚宴投稿失敗：", fbErr);
             this.lastCloudStatus = "雲端寫入失敗：" + (fbErr.code || fbErr.message);
             cloudMsg = "\n（注意：雲端寫入未成功，目前已先存於本機：" + (fbErr.code || fbErr.message) + "）";
           }
@@ -2277,7 +2276,7 @@ const puzzle = {
 
   renderPublicAdmin(body) {
     if (!this.publicPosts.length) {
-      body.innerHTML = `<p style="text-align:center;color:var(--muted)">目前尚無晚宴料理投稿。<button type="button" class="btn btn-sm" style="margin-left:8px" onclick="xmasPost.setSubTab('tree_preview')">前往空聖誕樹預覽</button></p>`;
+      body.innerHTML = `<p style="text-align:center;color:var(--muted)">目前尚無晚宴料理投稿。<button type="button" class="btn btn-sm" style="margin-left:8px" onclick="xmasPost.setSubTab('tree_preview')">前往空長桌預覽</button></p>`;
       return;
     }
     body.innerHTML = `
@@ -2318,7 +2317,7 @@ const puzzle = {
     body.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
         <span style="font-size:13px;color:var(--muted)">
-          ${hungList.length ? `目前長桌上已擺出 ${hungList.length} 道巫師變裝佳餚，點擊餐盤可查看料理與祝福！` : "大禮堂的聖誕長桌已鋪好金色桌巾，正等待大家貢獻變裝料理！"}
+          ${hungList.length ? `目前長桌上已擺出 ${hungList.length} 道巫師佳餚，點擊餐盤可查看料理與祝福！` : "大禮堂的聖誕長桌已鋪好金色桌巾，正等待大家貢獻料理！"}
         </span>
         ${app.isAdmin ? `<button type="button" class="btn btn-sm" onclick="xmasPost.setSubTab('admin_public')">← 回到晚宴料理後台</button>` : ""}
       </div>
@@ -2359,7 +2358,7 @@ const puzzle = {
             <p style="margin:10px 0 12px;font-size:14px;line-height:1.6;color:#e6e1ff">${app.esc(active.message)}</p>
             ${app.isAdmin ? `<button type="button" class="btn btn-sm btn-ghost" onclick="xmasPost.togglePublish('${active.id}')">從長桌撤下料理</button>` : ""}
           ` : `
-            <p style="margin:0;font-size:14px;color:var(--muted)">${app.isAdmin ? "餐桌目前還是空的，去「晚宴料理後台」把投稿標記為「端上長桌」，就會出現在餐桌上囉！" : "聖誕長桌正等待大家貢獻變裝佳餚，快到「貢獻料理與寄信」端出你的料理裝扮與祝福吧！"}</p>
+            <p style="margin:0;font-size:14px;color:var(--muted)">${app.isAdmin ? "餐桌目前還是空的，去「晚宴料理後台」把投稿標記為「端上長桌」，就會出現在餐桌上囉！" : "聖誕長桌正等待大家貢獻佳餚，快到「貢獻料理與寄信」端出你的料理裝扮與祝福吧！"}</p>
           `}
         </div>
       </div>
@@ -2482,7 +2481,7 @@ const puzzle = {
     body.innerHTML = `
       <div class="xmas-redeem-box">
         <h3 style="margin:0 0 8px;color:var(--gold)">🔑 輸入序號展開私人卡片</h3>
-        <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">可在此測試收禮者輸入序號後的卡片展開效果（不分大小寫、自動去除前後空白）。</p>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">（不分大小寫、自動去除前後空白）。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="text" id="fRedeemCode" placeholder="例如：XMAS-8K4M-29P" style="flex:1;min-width:180px;background:#100c30;border:1px solid var(--line);border-radius:6px;padding:9px 12px;color:var(--ink);font:600 14px monospace;text-transform:uppercase">
           <button type="button" class="btn" onclick="xmasPost.redeemCode()">展開卡片</button>
