@@ -1452,12 +1452,12 @@ const oracle = {
     const opts = HOUSES.map((h) => `<option value="${h.id}" ${this.draft.house === h.id ? "selected" : ""}>${h.name}</option>`).join("");
     app.showModal(`
       <h3>✦ 建立我的巫師檔案</h3>
-      <p style="font-size:13px;color:var(--muted);margin:0 0 12px">填寫資料並裁切照片後，可先預覽實際卡片效果再直接上架。</p>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px">無論是講究低調效率的巫師、害羞的巫師，恭喜你...發現這裡架設了一個上傳資料的管道。</p>
       <div class="field-row">
-        <div class="field"><label>巫師名稱（必填）</label><input type="text" id="fSelfWzName" value="${app.esc(this.draft.name)}" placeholder="輸入你的巫師名稱"></div>
+        <div class="field"><label>巫師名稱（必填）</label><input type="text" id="fSelfWzName" value="${app.esc(this.draft.name)}" </div>
         <div class="field"><label>所屬學院</label><select id="fSelfWzHouse">${opts}</select></div>
       </div>
-      <div class="field"><label>專屬稱號或想說的</label><input type="text" id="fSelfWzTitle" value="${app.esc(this.draft.title)}" ></div>
+      <div class="field"><label>專屬稱號或想說的話</label><input type="text" id="fSelfWzTitle" value="${app.esc(this.draft.title)}" ></div>
       <div class="field">
         <label>主要半身照（1 張，3:4 裁切）</label>
         <input type="file" accept="image/*" onchange="selfWizard.pickPortrait(event)">
