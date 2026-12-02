@@ -157,6 +157,10 @@ nav button.admin-only small{display:block}
     @keyframes orbSpin{to{transform:rotate(360deg)}}
     @keyframes orbPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
     @keyframes oracleReveal{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+    /* 自助建立巫師檔案：所見即所得預覽卡片 */
+    .wz-preview-wrap{display:flex;justify-content:center;margin:8px 0 6px}
+    .wz-preview-wrap .card{width:100%;max-width:240px;cursor:default}
+    .wz-preview-wrap .card-portrait,.wz-preview-wrap .mini img,.wz-preview-wrap .mini .ph{cursor:default}
     /* 編輯視窗照片拖曳排序樣式 */
     .preview-item[draggable="true"]{cursor:grab}
     .preview-item.dragging{opacity:.45;transform:scale(.97)}
@@ -360,6 +364,9 @@ nav button.admin-only small{display:block}
         <span class="orb-mini" aria-hidden="true"></span>
         <span>✦ 測測你今日的幸運巫師夥伴</span>
       </button>
+    </div>
+    <div style="display:flex;justify-content:center;margin:-10px 0 20px">
+      <button type="button" class="btn" onclick="selfWizard.openCreateModal()">✦ 建立我的巫師檔案</button>
     </div>
     <div class="house" id="houseTabs"></div>
     <div class="cards" id="wizardCards"></div>
@@ -794,7 +801,7 @@ toggleHouse(id) {
     const el = document.getElementById("wizardCards");
     if (!list.length) {
       const label = h ? `「${h.name}」` : "巫師檔案";
-      el.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted)">目前${label}尚無巫師檔案。</p>`;
+      el.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted)">目前${label}尚無巫師檔案，點上方「建立我的巫師檔案」成為第一位吧！</p>`;
       return;
     }
     el.innerHTML = list.map((w) => {
@@ -1415,6 +1422,190 @@ const oracle = {
     clearInterval(this.timer);
     this.isSpinning = false;
     app.closeModal();
+  }
+};
+  const selfWizard = {
+  draft: { name: "", house: "ravenclaw", title: "", portrait: "", photos: [], hue: 230 },
+
+  openCreateModal() {
+    this.draft = {
+      name: "",
+      house: app.activeHouse || "ravenclaw",
+      title: "",
+      portrait: "",
+      photos: [],
+      hue: Math.floor(Math.random() * 360)
+    };
+    this.renderFormModal();
+  },
+
+  syncDraftFromForm() {
+    const nameEl = document.getElementById("fSelfWzName");
+    const houseEl = document.getElementById("fSelfWzHouse");
+    const titleEl = document.getElementById("fSelfWzTitle");
+    if (nameEl) this.draft.name = nameEl.value.trim();
+    if (houseEl) this.draft.house = houseEl.value;
+    if (titleEl) this.draft.title = titleEl.value.trim();
+  },
+
+  renderFormModal() {
+    const opts = HOUSES.map((h) => `<option value="${h.id}" ${this.draft.house === h.id ? "selected" : ""}>${h.name}</option>`).join("");
+    app.showModal(`
+      <h3>✦ 建立我的巫師檔案</h3>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px">填寫資料並裁切照片後，可先預覽實際卡片效果再直接上架。</p>
+      <div class="field-row">
+        <div class="field"><label>巫師名稱（必填）</label><input type="text" id="fSelfWzName" value="${app.esc(this.draft.name)}" placeholder="輸入你的巫師名稱"></div>
+        <div class="field"><label>所屬學院</label><select id="fSelfWzHouse">${opts}</select></div>
+      </div>
+      <div class="field"><label>專屬稱號、想說的</label><input type="text" id="fSelfWzTitle" value="${app.esc(this.draft.title)}" placeholder="例如：天文塔觀星首席 / 祝大家玩得開心"></div>
+      <div class="field">
+        <label>主要半身照（1 張，3:4 裁切）</label>
+        <input type="file" accept="image/*" onchange="selfWizard.pickPortrait(event)">
+        <div id="selfPortraitPreview" style="margin-top:8px">
+          ${this.draft.portrait ? `<img src="${app.esc(this.draft.portrait)}" style="height:100px;border-radius:4px">` : `<small style="color:var(--muted)">尚未上傳（可先預覽預設佔位圖）</small>`}
+        </div>
+      </div>
+      <div class="field">
+        <label>遊戲內寫真照片（最多 2 張，1:1 裁切）</label>
+        <input type="file" accept="image/*" multiple onchange="selfWizard.pickSnaps(event)">
+        <div class="preview-grid" id="selfPhotoGrid"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" onclick="app.closeModal()">取消</button>
+        <button type="button" class="btn" onclick="selfWizard.openPreviewModal()">預覽我的巫師檔案 →</button>
+      </div>
+    `);
+    this.renderSnapGrid();
+  },
+
+  async pickPortrait(e) {
+    const f = e.target.files && e.target.files.item(0);
+    e.target.value = "";
+    if (!f) return;
+    this.syncDraftFromForm();
+    const cropped = await cropper.open(f, 3 / 4, "裁切主要半身照（3:4）");
+    if (!cropped) return;
+    this.draft.portrait = cropped;
+    this.renderFormModal();
+  },
+
+  async pickSnaps(e) {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+    this.syncDraftFromForm();
+    for (const f of files) {
+      if (this.draft.photos.length >= 2) {
+        alert("遊戲內寫真照片最多 2 張喔！");
+        break;
+      }
+      const cropped = await cropper.open(f, 1 / 1, "裁切遊戲內寫真（1:1）");
+      if (!cropped) continue;
+      this.draft.photos.push({ url: cropped, hue: Math.floor(Math.random() * 360), caption: "" });
+    }
+    this.renderFormModal();
+  },
+
+  renderSnapGrid() {
+    const g = document.getElementById("selfPhotoGrid");
+    if (!g) return;
+    g.style.gridTemplateColumns = "repeat(auto-fill,minmax(120px,1fr))";
+    g.innerHTML = this.draft.photos.map((p, i) => `
+      <div class="preview-item" style="aspect-ratio:auto;display:flex;flex-direction:column;background:#100c30;padding:4px">
+        <div style="position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden">
+          <img src="${app.esc(p.url)}" draggable="false">
+          <button type="button" onclick="selfWizard.removeSnap(${i})">✕</button>
+        </div>
+        <input type="text" placeholder="副標題（可留白）" value="${app.esc(p.caption || "")}" oninput="selfWizard.draft.photos[${i}].caption=this.value" style="margin-top:4px;font-size:12px;padding:4px 6px;background:#171244;border:1px solid var(--line);border-radius:4px;color:var(--ink)">
+      </div>
+    `).join("");
+  },
+
+  removeSnap(idx) {
+    this.syncDraftFromForm();
+    this.draft.photos.splice(idx, 1);
+    this.renderFormModal();
+  },
+
+  openPreviewModal() {
+    this.syncDraftFromForm();
+    if (!this.draft.name) {
+      alert("請先填寫巫師名稱喔！");
+      document.getElementById("fSelfWzName")?.focus();
+      return;
+    }
+    const h = HOUSES.find((x) => x.id === this.draft.house) || HOUSES.at(0);
+    const p0 = this.draft.photos.at(0) || { url: "", hue: (this.draft.hue || 230) + 20 };
+    const p1 = this.draft.photos.at(1) || { url: "", hue: (this.draft.hue || 230) + 40 };
+
+    app.showModal(`
+      <h3>✦ 預覽你的巫師檔案</h3>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 8px;text-align:center">請確認照片裁切與文字排版是否符合你的心意：</p>
+      <div class="wz-preview-wrap">
+        <article class="card" style="--c:${h.c};--c2:${h.c2}">
+          ${this.draft.portrait
+            ? `<img class="card-portrait" src="${app.esc(this.draft.portrait)}" alt="${app.esc(this.draft.name)}">`
+            : `<div class="ph card-portrait" style="--h:${this.draft.hue || 230}">Half-Body Portrait<br><small>(半身照待上傳)</small></div>`}
+          <h4>${app.esc(this.draft.name)}</h4>
+          <div class="hn">${h.name} ・ ${h.en}</div>
+          <div class="ttl">「${app.esc(this.draft.title || "見習巫師")}」</div>
+          <div class="mini">
+            ${p0.url ? `<img src="${app.esc(p0.url)}" alt="">` : `<div class="ph" style="--h:${p0.hue}">Snap 1</div>`}
+            ${p1.url ? `<img src="${p1.url}" alt="">` : `<div class="ph" style="--h:${p1.hue}">Snap 2</div>`}
+          </div>
+        </article>
+      </div>
+      <p style="font-size:12.5px;color:var(--gold);text-align:center;margin:10px 0 2px">
+        ✦ 確認後將直接出現在巫師檔案牆上；若日後想修改內容或照片，隨時請站長協助調整喔！
+      </p>
+      <div class="modal-footer" style="justify-content:center;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost" onclick="selfWizard.renderFormModal()">← 返回微調</button>
+        <button type="button" class="btn" id="selfWzPublishBtn" onclick="selfWizard.publish()">✦ 確認無誤，直接上架</button>
+      </div>
+    `);
+  },
+
+  async publish() {
+    if (!this.draft.name) return;
+    const btn = document.getElementById("selfWzPublishBtn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "✦ 正在施法上架中...";
+    }
+    try {
+      const portraitUrl = this.draft.portrait
+        ? await StorageAdapter.uploadDataUrl(this.draft.portrait, "portraits")
+        : "";
+
+      const uploadedPhotos = [];
+      for (const p of this.draft.photos) {
+        const url = p.url ? await StorageAdapter.uploadDataUrl(p.url, "photos") : "";
+        uploadedPhotos.push({ url, hue: p.hue || 240, caption: (p.caption || "").trim() });
+      }
+
+      const newWizard = {
+        id: "wz_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        name: this.draft.name,
+        house: this.draft.house,
+        title: this.draft.title,
+        portrait: portraitUrl,
+        hue: this.draft.hue || 230,
+        photos: uploadedPhotos
+      };
+
+      app.data.wizards.push(newWizard);
+      app.activeHouse = this.draft.house;
+      app.closeModal();
+      await app.persist();
+      alert(`✦ 「${newWizard.name}」的巫師檔案已直接上架囉！`);
+    } catch (err) {
+      console.error("自助上架巫師檔案失敗：", err);
+      alert("上架時發生錯誤：" + (err.message || "請稍後再試"));
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "✦ 確認無誤，直接上架";
+      }
+    }
   }
 };
   const magicFx = {
