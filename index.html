@@ -1457,7 +1457,7 @@ const oracle = {
         <div class="field"><label>巫師名稱（必填）</label><input type="text" id="fSelfWzName" value="${app.esc(this.draft.name)}" placeholder="輸入你的巫師名稱"></div>
         <div class="field"><label>所屬學院</label><select id="fSelfWzHouse">${opts}</select></div>
       </div>
-      <div class="field"><label>專屬稱號、想說的</label><input type="text" id="fSelfWzTitle" value="${app.esc(this.draft.title)}" placeholder="例如：天文塔觀星首席 / 祝大家玩得開心"></div>
+      <div class="field"><label>專屬稱號或想說的</label><input type="text" id="fSelfWzTitle" value="${app.esc(this.draft.title)}" ></div>
       <div class="field">
         <label>主要半身照（1 張，3:4 裁切）</label>
         <input type="file" accept="image/*" onchange="selfWizard.pickPortrait(event)">
