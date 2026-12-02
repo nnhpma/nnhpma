@@ -1540,7 +1540,7 @@ const oracle = {
 
     app.showModal(`
       <h3>✦ 預覽你的巫師檔案</h3>
-      <p style="font-size:13px;color:var(--muted);margin:0 0 8px;text-align:center">請確認照片裁切與文字排版是否符合你的心意：</p>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 8px;text-align:center">請確認照片裁切與文字排版：</p>
       <div class="wz-preview-wrap">
         <article class="card" style="--c:${h.c};--c2:${h.c2}">
           ${this.draft.portrait
@@ -1556,7 +1556,7 @@ const oracle = {
         </article>
       </div>
       <p style="font-size:12.5px;color:var(--gold);text-align:center;margin:10px 0 2px">
-        ✦ 確認後將直接出現在巫師檔案牆上；若日後想修改內容或照片，隨時請站長協助調整喔！
+        ✦ 確認後將直接出現在巫師檔案牆上；若日後想修改內容或照片，再找管理員協助調整喔！
       </p>
       <div class="modal-footer" style="justify-content:center;flex-wrap:wrap">
         <button type="button" class="btn btn-ghost" onclick="selfWizard.renderFormModal()">← 返回微調</button>
@@ -1597,7 +1597,7 @@ const oracle = {
       app.activeHouse = this.draft.house;
       app.closeModal();
       await app.persist();
-      alert(`✦ 「${newWizard.name}」的巫師檔案已直接上架囉！`);
+      alert(`✦ 「${newWizard.name}」的巫師檔案已刊登！`);
     } catch (err) {
       console.error("自助上架巫師檔案失敗：", err);
       alert("上架時發生錯誤：" + (err.message || "請稍後再試"));
