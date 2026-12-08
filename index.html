@@ -331,9 +331,73 @@ nav button.admin-only small{display:block}
 .xmas-item{background:rgba(16,21,34,.86);border:1px solid rgba(212,175,55,.22);border-radius:10px;padding:14px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
 .xmas-item img{width:96px;height:72px;object-fit:cover;border-radius:6px;border:1px solid rgba(230,194,122,.4)}
 .xmas-code{display:inline-flex;align-items:center;gap:6px;background:rgba(230,194,122,.14);border:1px solid var(--gold);color:var(--gold);padding:2px 8px;border-radius:4px;font-family:monospace;font-size:13px;font-weight:700}
-.xmas-redeem-box{max-width:520px;margin:0 auto;background:rgba(16,21,34,.9);border:1px solid rgba(226,194,117,.45);border-radius:12px;padding:20px}
+.xmas-redeem-box{max-width:540px;margin:0 auto;background:rgba(16,21,34,.9);border:1px solid rgba(226,194,117,.45);border-radius:12px;padding:20px}
 .xmas-card-preview{margin-top:16px;background:#efeaff;color:#241c52;border:2px solid var(--gold);border-radius:8px;padding:16px;box-shadow:0 12px 28px rgba(0,0,0,.65)}
 .xmas-card-preview img{width:100%;max-height:260px;object-fit:contain;border-radius:6px;background:#171244;margin-bottom:10px}
+
+/* ✦ 五款賀卡圓形色票選擇器 */
+.swatch-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 16px;margin:0 auto 14px;width:fit-content;background:rgba(15,20,34,.82);border:1px solid rgba(226,194,117,.32);border-radius:999px}
+.swatch-item{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:3px;cursor:pointer;touch-action:manipulation;transition:transform .22s var(--ease-silky)}
+.swatch-item:hover{transform:translateY(-2px)}
+.swatch-circle{display:block;width:28px;height:28px;border-radius:50%;border:2px solid rgba(226,194,117,.55);box-shadow:0 3px 10px rgba(0,0,0,.6),inset 0 1px 2px rgba(255,255,255,.35);pointer-events:none;transition:transform .25s var(--ease-silky),box-shadow .25s,border-color .25s}
+.swatch-item.active .swatch-circle,.swatch-item[aria-checked="true"] .swatch-circle{transform:scale(1.16);border-color:#fff0be;box-shadow:0 0 0 3px rgba(226,194,117,.28),0 0 16px rgba(226,194,117,.75)}
+.sw-parchment{background:radial-gradient(circle at 35% 30%,#fffdf8,#e8dec8)}
+.sw-emerald{background:radial-gradient(circle at 35% 30%,#244f40,#0b1914)}
+.sw-burgundy{background:radial-gradient(circle at 35% 30%,#781e29,#2b080d)}
+.sw-starlight{background:radial-gradient(circle at 35% 30%,#23365c,#090e1a)}
+.sw-honey{background:radial-gradient(circle at 35% 30%,#f2c95c,#8a5c0e)}
+
+/* ✦ 五款聖誕賀卡主題樣式 */
+.xmas-styled-card{position:relative;width:100%;max-width:420px;margin:14px auto 0;border-radius:12px;padding:18px 20px;overflow:hidden;transition:background .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
+.xmas-styled-card::before{content:"";position:absolute;inset:8px;border-radius:7px;pointer-events:none;transition:border-color .35s ease}
+.xmas-card-corner{position:absolute;font-size:13px;line-height:1;opacity:.75;pointer-events:none}
+.xmas-card-corner.tl{top:12px;left:13px}
+.xmas-card-corner.tr{top:12px;right:13px}
+.xmas-card-corner.bl{bottom:12px;left:13px}
+.xmas-card-corner.br{bottom:12px;right:13px}
+.xmas-styled-card[data-theme="parchment"]{background-color:#FAF6EE;background-image:radial-gradient(rgba(120,90,45,.08) 1px,transparent 0),radial-gradient(ellipse at 50% 45%,rgba(255,252,245,.9),rgba(235,224,200,.75));background-size:14px 14px,100% 100%;color:#3b2818;border:1.5px solid #c9a354;box-shadow:0 18px 42px rgba(0,0,0,.65),inset 0 0 28px rgba(168,132,74,.24)}
+.xmas-styled-card[data-theme="parchment"]::before{border:1px solid rgba(184,138,56,.55)}
+.xmas-styled-card[data-theme="parchment"] .xmas-card-accent{color:#9c6f22}
+.xmas-styled-card[data-theme="emerald"]{background:radial-gradient(circle at 50% 35%,#19382d 0%,#132A22 52%,#0B1914 100%);color:#f4ebd9;border:1.5px solid #d4af37;box-shadow:0 20px 46px rgba(0,0,0,.78),inset 0 0 36px rgba(4,12,9,.85)}
+.xmas-styled-card[data-theme="emerald"]::before{border:1.5px double rgba(226,194,117,.65)}
+.xmas-styled-card[data-theme="emerald"] .xmas-card-accent{color:#e2c275}
+.xmas-styled-card[data-theme="burgundy"]{background:radial-gradient(circle at 50% 38%,#631822 0%,#4A1219 52%,#2B080D 100%);color:#fff6e8;border:1.5px solid #e2c275;box-shadow:0 20px 46px rgba(0,0,0,.78),inset 0 0 34px rgba(255,200,120,.12)}
+.xmas-styled-card[data-theme="burgundy"]::before{border:1px solid rgba(235,201,126,.62)}
+.xmas-styled-card[data-theme="burgundy"] .xmas-card-accent{color:#ffd98e}
+.xmas-styled-card[data-theme="starlight"]{background-color:#0d1526;background-image:radial-gradient(1.2px 1.2px at 18% 24%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 82% 30%,rgba(215,232,255,.65),transparent),radial-gradient(1.3px 1.3px at 26% 78%,rgba(255,255,255,.55),transparent),radial-gradient(1px 1px at 76% 74%,rgba(215,232,255,.6),transparent),radial-gradient(circle at 50% 30%,#192847 0%,#10192C 55%,#090E1A 100%);color:#eef4ff;border:1.5px solid #b8cae6;box-shadow:0 20px 46px rgba(0,0,0,.8),inset 0 0 32px rgba(5,8,18,.85)}
+.xmas-styled-card[data-theme="starlight"]::before{border:1px dashed rgba(196,214,242,.58)}
+.xmas-styled-card[data-theme="starlight"] .xmas-card-accent{color:#c7dcff}
+.xmas-styled-card[data-theme="honey"]{background-color:#3d2b08;background-image:radial-gradient(rgba(255,225,130,.08) 1px,transparent 0),radial-gradient(circle at 50% 34%,#755312 0%,#4d3509 54%,#2b1d04 100%);background-size:16px 16px,100% 100%;color:#fff7e0;border:1.5px solid #f0c969;box-shadow:0 20px 46px rgba(0,0,0,.78),inset 0 0 34px rgba(255,208,92,.16)}
+.xmas-styled-card[data-theme="honey"]::before{border:1.5px double rgba(247,213,126,.68)}
+.xmas-styled-card[data-theme="honey"] .xmas-card-accent{color:#ffe18c}
+.xmas-card-en{text-align:center;font:italic 12px/1.2 "IM Fell English",serif;letter-spacing:.08em;opacity:.85;margin-bottom:8px}
+.xmas-card-photo{width:100%;max-height:220px;object-fit:contain;border-radius:6px;border:1px solid rgba(226,194,117,.45);background:rgba(13,18,32,.75);margin-bottom:10px;display:block}
+.xmas-card-body{font-size:14.5px;line-height:1.65;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.xmas-card-sign{text-align:right;font-size:13px;font-weight:600;margin-top:6px}
+
+/* ✦ 四階段立體封蠟信封開信動畫 */
+.xmas-envelope-scene{margin-top:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px}
+.xmas-envelope-wrap{position:relative;width:min(86vw,350px);height:220px;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .72s var(--ease-silky),opacity .62s ease;animation:xmasEnvEnter .55s var(--ease-silky) both}
+@keyframes xmasEnvEnter{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.xmas-envelope-wrap:hover:not(.is-opening){transform:translateY(-4px)}
+.xmas-env-back{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#3b1018,#21070c);border:1.5px solid rgba(226,194,117,.52);box-shadow:0 22px 48px rgba(0,0,0,.8);z-index:1;pointer-events:none}
+.xmas-env-letter-slot{position:absolute;left:12px;right:12px;bottom:10px;height:188px;border-radius:8px;z-index:2;overflow:hidden;transform:translateY(0);transition:transform .68s var(--ease-silky);box-shadow:0 6px 18px rgba(0,0,0,.55);pointer-events:none}
+.xmas-env-pocket{position:absolute;inset:0;z-index:3;border-radius:10px;overflow:hidden;pointer-events:none}
+.xmas-env-pocket::before{content:"";position:absolute;inset:0;background:linear-gradient(29deg,#4f1520 49.5%,rgba(226,194,117,.35) 50%,transparent 50.8%),linear-gradient(-29deg,#47121c 49.5%,rgba(226,194,117,.35) 50%,transparent 50.8%)}
+.xmas-env-pocket::after{content:"";position:absolute;left:0;right:0;bottom:0;height:126px;background:linear-gradient(180deg,#5c1825 0%,#3a0d16 100%);clip-path:polygon(0 100%,50% 8%,100% 100%);border-top:1px solid rgba(226,194,117,.45)}
+.xmas-env-flap{position:absolute;top:0;left:0;right:0;height:130px;z-index:4;transform-origin:top center;transform:perspective(900px) rotateX(0deg);background:linear-gradient(180deg,#691c2b 0%,#47111c 100%);clip-path:polygon(0 0,100% 0,50% 96%);border-top:1.5px solid rgba(226,194,117,.65);filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));transition:transform .52s var(--ease-flap);pointer-events:none}
+.xmas-wax-seal{position:absolute;top:112px;left:50%;width:58px;height:58px;transform:translate(-50%,-50%) scale(1);z-index:5;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff3c4 0%,#e0b653 38%,#a6761e 78%,#6b470c 100%);border:2px solid #ffe7a3;box-shadow:0 6px 16px rgba(0,0,0,.72),0 0 0 4px rgba(226,194,117,.2),inset 0 2px 4px rgba(255,255,255,.65);display:grid;place-items:center;color:#4a2e04;font-size:21px;transition:transform .3s var(--ease-silky),opacity .26s ease}
+.xmas-wax-seal::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid rgba(92,58,8,.45);pointer-events:none}
+.xmas-env-tip{margin-top:16px;font-size:13px;color:var(--gold);letter-spacing:.08em;cursor:pointer;text-align:center;transition:opacity .25s}
+.xmas-envelope-wrap.is-opening .xmas-wax-seal{transform:translate(-50%,-50%) scale(1.38);opacity:0}
+.xmas-envelope-wrap.is-opening + .xmas-env-tip{opacity:0}
+.xmas-envelope-wrap.is-flap-open .xmas-env-flap{transform:perspective(900px) rotateX(180deg)}
+.xmas-envelope-wrap.is-flap-behind .xmas-env-flap{z-index:1;filter:none}
+.xmas-envelope-wrap.is-extracting .xmas-env-letter-slot{transform:translateY(-132px)}
+.xmas-envelope-wrap.is-fading{transform:translateY(88px) scale(.94);opacity:0;pointer-events:none}
+.xmas-revealed-stage{display:none;flex-direction:column;align-items:center;gap:12px;animation:xmasCardReveal .55s var(--ease-silky) both}
+.xmas-revealed-stage.show{display:flex}
+@keyframes xmasCardReveal{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
 .xmas-tree-stage{display:grid;grid-template-columns:minmax(280px,430px) 1fr;gap:22px;align-items:start;background:rgba(16,21,34,.85);border:1px solid rgba(212,175,55,.22);border-radius:12px;padding:18px}
 .xmas-tree-canvas{position:relative;width:100%;aspect-ratio:16/11;border-radius:10px;background:radial-gradient(circle at 50% 50%,rgba(230,194,122,.16),rgba(13,10,40,.96) 76%);border:1px solid rgba(230,194,122,.35);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .xmas-tree-svg{width:100%;height:100%;display:block}
@@ -2351,14 +2415,17 @@ const puzzle = {
   }
 };
 
-  const xmasPost = {
+const xmasPost = {
  subTab: "mailboxes", // "mailboxes" | "admin_public" | "tree_preview" | "admin_private" | "redeem_test"
   publicPosts: [],
   privateCards: [],
   draftPhoto: "",
   draftCaption: "",
+  draftTheme: "parchment",
   selectedOrnamentId: null,
   lastCloudStatus: "尚未同步",
+  animTimers: [],
+  isAnimatingEnvelope: false,
 
   LS_PUB: "magic_xmas_public_posts_v1",
   LS_PRV: "magic_xmas_private_cards_v1",
@@ -2403,7 +2470,6 @@ const puzzle = {
         .map((d) => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-      // 若雲端有資料則以雲端為準；若雲端為空但本機有舊測試資料，自動回補上雲
       if (cloudPub.length || !this.publicPosts.length) {
         this.publicPosts = cloudPub;
       } else {
@@ -2437,7 +2503,14 @@ const puzzle = {
     return code;
   },
 
+  clearAnimTimers() {
+    this.animTimers.forEach((id) => clearTimeout(id));
+    this.animTimers = [];
+    this.isAnimatingEnvelope = false;
+  },
+
   setSubTab(tab) {
+    this.clearAnimTimers();
     this.subTab = tab;
     this.render();
   },
@@ -2446,7 +2519,6 @@ const puzzle = {
     const host = document.getElementById("xmasWorkspace");
     if (!host) return;
 
-// 若非站長卻停留在後台子分頁，自動切回貢獻料理與寄信
     if (!app.isAdmin && (this.subTab === "admin_public" || this.subTab === "admin_private")) {
       this.subTab = "mailboxes";
     }
@@ -2509,10 +2581,44 @@ const puzzle = {
     `;
   },
 
+  selectDraftTheme(theme) {
+    this.draftTheme = theme || "parchment";
+    const card = document.getElementById("xmasDraftThemeCard");
+    if (card) card.setAttribute("data-theme", this.draftTheme);
+    document.querySelectorAll("#xmasDraftSwatchBar .swatch-item").forEach((el) => {
+      const active = el.dataset.theme === this.draftTheme;
+      el.classList.toggle("active", active);
+      el.setAttribute("aria-checked", String(active));
+    });
+  },
+
+  syncDraftCardPreview() {
+    const sender = document.getElementById("fXmasSender")?.value.trim() || "寄件巫師署名";
+    const extra = document.getElementById("fXmasExtra")?.value.trim() || "指定收件巫師";
+    const msg = document.getElementById("fXmasMsg")?.value.trim() || "";
+    const toEl = document.getElementById("xmasDraftPreviewTo");
+    const msgEl = document.getElementById("xmasDraftPreviewMsg");
+    const sndEl = document.getElementById("xmasDraftPreviewSender");
+    const imgEl = document.getElementById("xmasDraftPreviewImg");
+    if (toEl) toEl.textContent = extra;
+    if (msgEl) msgEl.textContent = msg;
+    if (sndEl) sndEl.textContent = sender;
+    if (imgEl) {
+      if (this.draftPhoto) {
+        imgEl.src = this.draftPhoto;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.style.display = "none";
+      }
+    }
+  },
+
   openSubmitModal(mode) {
     const isPrivate = mode === "private";
     this.draftPhoto = "";
     this.draftCaption = "";
+    this.draftTheme = "parchment";
     const presets = [
       "願冬夜的星光與溫暖燭火，陪你走過每一段魔法旅程！",
       "聖誕快樂！謝謝你一路上的陪伴與歡笑，新的一年也要閃閃發光。",
@@ -2525,11 +2631,11 @@ const puzzle = {
       <div class="field-row">
         <div class="field">
           <label>寄件巫師署名（必填）</label>
-          <input type="text" id="fXmasSender" placeholder="自己的名稱">
+          <input type="text" id="fXmasSender" placeholder="自己的名稱" oninput="xmasPost.syncDraftCardPreview()">
         </div>
         <div class="field">
           <label>${isPrivate ? "指定收件巫師（必填）" : "料理名稱（必填）"}</label>
-          <input type="text" id="fXmasExtra" placeholder="${isPrivate ? "填寫想送給誰" : "例如：提拉米蘇 / 香烤聖誕火雞"}">
+          <input type="text" id="fXmasExtra" placeholder="${isPrivate ? "填寫想送給誰" : "例如：提拉米蘇 / 香烤聖誕火雞"}" oninput="xmasPost.syncDraftCardPreview()">
         </div>
       </div>
       ${isPrivate ? `
@@ -2537,10 +2643,31 @@ const puzzle = {
           <label>收件辨識提示（選填，不會顯示在卡片上，方便小精靈判斷要轉交給誰）</label>
           <input type="text" id="fXmasHint" placeholder="例如：在暖暖群的完整名稱">
         </div>
+        <div class="field">
+          <label>卡片款式選擇</label>
+          <div class="swatch-bar" id="xmasDraftSwatchBar" role="radiogroup" aria-label="選擇卡片款式">
+            <button type="button" class="swatch-item active" aria-checked="true" data-theme="parchment" onclick="xmasPost.selectDraftTheme('parchment')"><span class="swatch-circle sw-parchment"></span></button>
+            <button type="button" class="swatch-item" aria-checked="false" data-theme="emerald" onclick="xmasPost.selectDraftTheme('emerald')"><span class="swatch-circle sw-emerald"></span></button>
+            <button type="button" class="swatch-item" aria-checked="false" data-theme="burgundy" onclick="xmasPost.selectDraftTheme('burgundy')"><span class="swatch-circle sw-burgundy"></span></button>
+            <button type="button" class="swatch-item" aria-checked="false" data-theme="starlight" onclick="xmasPost.selectDraftTheme('starlight')"><span class="swatch-circle sw-starlight"></span></button>
+            <button type="button" class="swatch-item" aria-checked="false" data-theme="honey" onclick="xmasPost.selectDraftTheme('honey')"><span class="swatch-circle sw-honey"></span></button>
+          </div>
+          <div class="xmas-styled-card" id="xmasDraftThemeCard" data-theme="parchment" style="margin-top:0">
+            <span class="xmas-card-corner tl xmas-card-accent">❄</span>
+            <span class="xmas-card-corner tr xmas-card-accent">✦</span>
+            <span class="xmas-card-corner bl xmas-card-accent">✦</span>
+            <span class="xmas-card-corner br xmas-card-accent">❄</span>
+            <div class="xmas-card-en xmas-card-accent">Season's Greetings &amp; Warmest Wishes</div>
+            <img id="xmasDraftPreviewImg" class="xmas-card-photo" alt="" style="display:none">
+            <div style="font-size:13.5px;font-weight:600"><span class="xmas-card-accent">To：</span><span id="xmasDraftPreviewTo">指定收件巫師</span></div>
+            <div class="xmas-card-body" id="xmasDraftPreviewMsg">${app.esc(randomPreset)}</div>
+            <div class="xmas-card-sign"><span class="xmas-card-accent">—— 來自 </span><span id="xmasDraftPreviewSender">寄件巫師署名</span></div>
+          </div>
+        </div>
       ` : ""}
       <div class="field">
         <label>聖誕祝福小語（必填，限 80 字內）</label>
-        <textarea id="fXmasMsg" maxlength="80" placeholder="寫下想說的聖誕祝福...">${randomPreset}</textarea>
+        <textarea id="fXmasMsg" maxlength="80" placeholder="寫下想說的聖誕祝福..." oninput="xmasPost.syncDraftCardPreview()">${randomPreset}</textarea>
       </div>
       <div class="field">
         <label>上傳照片（必填，1 張）</label>
@@ -2564,6 +2691,7 @@ const puzzle = {
       const compressed = await compressImage(file, 1280, 0.82);
       this.draftPhoto = await StorageAdapter.uploadDataUrl(compressed, "photos");
       if (prev) prev.innerHTML = `<img src="${app.esc(this.draftPhoto)}" style="max-height:140px;border-radius:6px;border:1px solid var(--gold)">`;
+      this.syncDraftCardPreview();
     } catch (err) {
       console.error("聖誕郵筒照片上傳錯誤：", err);
       alert("照片上傳失敗：" + (err.message || "請確認網路狀態"));
@@ -2596,6 +2724,7 @@ const puzzle = {
           hint,
           message: msg,
           photoUrl: this.draftPhoto,
+          theme: this.draftTheme || "parchment",
           sent: false,
           createdAt: Date.now()
         };
@@ -2660,18 +2789,17 @@ const puzzle = {
       return;
     }
     body.innerHTML = `
-      <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
         <button type="button" class="btn btn-sm" onclick="xmasPost.setSubTab('tree_preview')">🍽️ 查看聖誕長桌預覽</button>
       </div>
       <div class="xmas-admin-list">${this.publicPosts.map((p) => `
       <div class="xmas-item">
         <img src="${app.esc(p.photoUrl)}" alt="">
         <div>
-          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
             <div>
-              <strong>${app.esc(p.sender)}</strong>
-              ${p.caption ? `<span style="color:var(--muted);font-size:13px;margin-left:6px">（${app.esc(p.caption)}）</span>` : ""}
-              <span class="mailbox-badge" style="margin-left:8px">${p.published ? "已上桌" : "待上桌"}</span>
+              <strong>${app.esc(p.caption || "晚宴料理")}</strong>
+              <span style="font-size:12px;color:var(--muted);margin-left:8px">投稿者：${app.esc(p.sender)}</span>
             </div>
             <div style="display:flex;gap:6px">
               <button type="button" class="btn btn-sm" onclick="xmasPost.togglePublish('${p.id}')">${p.published ? "撤下料理" : "端上長桌"}</button>
@@ -2686,59 +2814,70 @@ const puzzle = {
 
   renderTreePreview(body) {
     const hungList = this.publicPosts.filter((p) => p.published);
-    // 長形晚宴桌上的 16 個餐盤座標（上下兩排交錯排列，避開中央燭台）
-    const slots = [
-      { x: 20, y: 40 }, { x: 32, y: 40 }, { x: 44, y: 40 }, { x: 56, y: 40 }, { x: 68, y: 40 }, { x: 80, y: 40 },
-      { x: 20, y: 60 }, { x: 32, y: 60 }, { x: 44, y: 60 }, { x: 56, y: 60 }, { x: 68, y: 60 }, { x: 80, y: 60 },
-      { x: 26, y: 50 }, { x: 38, y: 50 }, { x: 62, y: 50 }, { x: 74, y: 50 }
+    const dishSpots = [
+      { x: 24, y: 46 }, { x: 38, y: 42 }, { x: 52, y: 45 }, { x: 66, y: 42 }, { x: 80, y: 46 },
+      { x: 20, y: 63 }, { x: 34, y: 59 }, { x: 50, y: 62 }, { x: 66, y: 59 }, { x: 82, y: 63 },
+      { x: 28, y: 77 }, { x: 44, y: 75 }, { x: 58, y: 76 }, { x: 74, y: 77 }
     ];
-    const active = hungList.find((x) => x.id === this.selectedOrnamentId) || hungList[0] || null;
+    const activeDish = hungList.find((p) => p.id === this.selectedOrnamentId) || hungList[0] || null;
 
     body.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-        <span style="font-size:13px;color:var(--muted)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <div style="font-size:13px;color:var(--muted)">
           ${hungList.length ? `目前長桌上已擺出 ${hungList.length} 道巫師佳餚，點擊餐盤可查看料理與祝福！` : "大禮堂的聖誕長桌已鋪好金色桌巾，正等待大家貢獻料理！"}
-        </span>
+        </div>
         ${app.isAdmin ? `<button type="button" class="btn btn-sm" onclick="xmasPost.setSubTab('admin_public')">← 回到晚宴料理後台</button>` : ""}
       </div>
       <div class="xmas-tree-stage">
         <div class="xmas-tree-canvas">
           <svg class="xmas-tree-svg" viewBox="0 0 400 275" xmlns="http://www.w3.org/2000/svg">
-            <!-- 大禮堂星光地毯外框 -->
-            <rect x="16" y="14" width="368" height="247" rx="10" fill="none" stroke="#e6c27a" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="5 4"/>
-            <!-- 上下兩側長木凳 -->
-            <rect x="54" y="54" width="292" height="14" rx="4" fill="#2a1b47" stroke="#e6c27a" stroke-opacity="0.45" stroke-width="1"/>
-            <rect x="54" y="207" width="292" height="14" rx="4" fill="#2a1b47" stroke="#e6c27a" stroke-opacity="0.45" stroke-width="1"/>
-            <!-- 長形晚宴主桌 -->
-            <rect x="38" y="76" width="324" height="123" rx="12" fill="#23164a" stroke="#e6c27a" stroke-width="1.8"/>
-            <!-- 桌巾內框與中央金色桌旗 -->
-            <rect x="46" y="84" width="308" height="107" rx="8" fill="#181038" stroke="#e6c27a" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 3"/>
-            <rect x="46" y="131" width="308" height="13" fill="#e6c27a" fill-opacity="0.14"/>
-            <!-- 桌面三座魔法金燭台 -->
-            <g fill="#ffe8a3" stroke="#e6c27a" stroke-width="0.8">
-              <circle cx="92" cy="137.5" r="4.5"/><circle cx="92" cy="137.5" r="9" fill="none" stroke-opacity="0.45"/>
-              <circle cx="200" cy="137.5" r="5.5"/><circle cx="200" cy="137.5" r="11" fill="none" stroke-opacity="0.55"/>
-              <circle cx="308" cy="137.5" r="4.5"/><circle cx="308" cy="137.5" r="9" fill="none" stroke-opacity="0.45"/>
+            <defs>
+              <linearGradient id="hallWallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#172038"/>
+                <stop offset="100%" stop-color="#0b101d"/>
+              </linearGradient>
+              <linearGradient id="goldTableGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3c2a14"/>
+                <stop offset="100%" stop-color="#1d1409"/>
+              </linearGradient>
+              <linearGradient id="tableRunnerGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#7c1d28"/>
+                <stop offset="50%" stop-color="#a82635"/>
+                <stop offset="100%" stop-color="#7c1d28"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="275" fill="url(#hallWallGrad)"/>
+            <g stroke="#e2c275" stroke-opacity="0.22" fill="none">
+              <path d="M95 105 L95 48 A24 24 0 0 1 143 48 L143 105 Z"/>
+              <path d="M176 105 L176 42 A24 24 0 0 1 224 42 L224 105 Z"/>
+              <path d="M257 105 L257 48 A24 24 0 0 1 305 48 L305 105 Z"/>
             </g>
-            <!-- 冬青葉與星光點綴 -->
-            <text x="200" y="38" text-anchor="middle" fill="#e6c27a" fill-opacity="0.7" font-size="11" font-family="IM Fell English,serif" font-style="italic">✦ Hogwarts Christmas Feast Table ✦</text>
+            <g fill="#ffe9a6">
+              <circle cx="62" cy="54" r="2.2"/><rect x="60.8" y="56" width="2.4" height="8" rx="1"/>
+              <circle cx="158" cy="36" r="2.2"/><rect x="156.8" y="38" width="2.4" height="8" rx="1"/>
+              <circle cx="240" cy="42" r="2.2"/><rect x="238.8" y="44" width="2.4" height="8" rx="1"/>
+              <circle cx="338" cy="56" r="2.2"/><rect x="336.8" y="58" width="2.4" height="8" rx="1"/>
+            </g>
+            <polygon points="18,242 382,242 352,112 48,112" fill="url(#goldTableGrad)" stroke="#e2c275" stroke-width="1.5" stroke-opacity="0.65"/>
+            <polygon points="148,242 252,242 232,112 168,112" fill="url(#tableRunnerGrad)" stroke="#e2c275" stroke-width="1" stroke-opacity="0.7"/>
+            <line x1="18" y1="242" x2="382" y2="242" stroke="#e2c275" stroke-width="2.5" stroke-opacity="0.8"/>
           </svg>
-          ${hungList.map((p, idx) => {
-            const pos = slots[idx % slots.length];
-            const label = p.caption ? `${p.sender}（${p.caption}）` : p.sender;
-            return `<button type="button" class="tree-ornament" style="left:${pos.x}%;top:${pos.y}%" title="${app.esc(label)}" onclick="xmasPost.selectOrnament('${p.id}')"><img src="${app.esc(p.photoUrl)}" alt=""></button>`;
+          ${hungList.slice(0, dishSpots.length).map((p, idx) => {
+            const pos = dishSpots[idx];
+            const label = p.caption || "晚宴料理";
+            return `<button type="button" class="tree-ornament" style="left:${pos.x}%;top:${pos.y}%" title="${app.esc(label)}（${app.esc(p.sender)}）" onclick="xmasPost.selectOrnament('${p.id}')"><img src="${app.esc(p.photoUrl)}" alt="${app.esc(label)}"></button>`;
           }).join("")}
         </div>
         <div class="tree-side-panel">
-          <h3 style="margin:0 0 8px;color:var(--gold)">✦ 晚宴佳餚鑑賞</h3>
-          ${active ? `
-            <img src="${app.esc(active.photoUrl)}" alt="" style="width:100%;max-height:220px;object-fit:contain;border-radius:6px;background:#100c30;margin-bottom:10px;border:1px solid rgba(230,194,122,.4)">
-            <div style="font-size:15px;font-weight:700;color:var(--ink)">主廚巫師：${app.esc(active.sender)}</div>
-            ${active.caption ? `<div style="font-size:13px;color:var(--gold);margin-top:2px">🍴 料理名稱：${app.esc(active.caption)}</div>` : ""}
-            <p style="margin:10px 0 12px;font-size:14px;line-height:1.6;color:#e6e1ff">${app.esc(active.message)}</p>
-            ${app.isAdmin ? `<button type="button" class="btn btn-sm btn-ghost" onclick="xmasPost.togglePublish('${active.id}')">從長桌撤下料理</button>` : ""}
+          ${activeDish ? `
+            <div style="font-size:12px;color:var(--gold);margin-bottom:6px">✦ 聖誕長桌佳餚特寫</div>
+            <img src="${app.esc(activeDish.photoUrl)}" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px;border:1px solid rgba(226,194,117,.45);margin-bottom:10px">
+            <div style="font-size:16px;font-weight:700;color:var(--ink)">${app.esc(activeDish.caption || "晚宴料理")}</div>
+            <div style="font-size:12px;color:var(--muted);margin:4px 0 10px">料理巫師：<strong>${app.esc(activeDish.sender)}</strong></div>
+            <p style="margin:0 0 12px;font-size:14px;line-height:1.65;color:#efeaff">${app.esc(activeDish.message)}</p>
+            ${app.isAdmin ? `<button type="button" class="btn btn-sm btn-ghost" onclick="xmasPost.togglePublish('${activeDish.id}')">撤下這道料理</button>` : ""}
           ` : `
-            <p style="margin:0;font-size:14px;color:var(--muted)">${app.isAdmin ? "餐桌目前還是空的，去「晚宴料理後台」把投稿標記為「端上長桌」，就會出現在餐桌上囉！" : "聖誕長桌正等待大家貢獻佳餚，快到「貢獻料理與寄信」端出你的料理裝扮與祝福吧！"}</p>
+            <p style="margin:0;font-size:14px;color:var(--muted)">${app.isAdmin ? "餐桌目前還是空的，去「晚宴料理後台」把投稿標記為「端上長桌」，就會出現在餐桌上囉！" : "晚宴佳餚正在準備中，快去「貢獻晚宴料理」分享你的聖誕美食吧！"}</p>
           `}
         </div>
       </div>
@@ -2754,11 +2893,7 @@ const puzzle = {
     const item = this.publicPosts.find((x) => x.id === id);
     if (!item) return;
     item.published = !item.published;
-    if (!item.published && this.selectedOrnamentId === id) {
-      this.selectedOrnamentId = null;
-    } else if (item.published) {
-      this.selectedOrnamentId = id;
-    }
+    this.selectedOrnamentId = item.id;
     this.saveLocal();
     if (this.hasCloudWrite()) {
       try {
@@ -2772,7 +2907,7 @@ const puzzle = {
   },
 
   async deletePublic(id) {
-    if (!confirm("確定刪除這道晚宴料理投稿？")) return;
+    if (!confirm("確定刪除這則晚宴料理投稿？")) return;
     this.publicPosts = this.publicPosts.filter((x) => x.id !== id);
     if (this.selectedOrnamentId === id) this.selectedOrnamentId = null;
     this.saveLocal();
@@ -2871,7 +3006,47 @@ const puzzle = {
     `;
   },
 
+  triggerEnvelopeUnseal() {
+    if (this.isAnimatingEnvelope) return;
+    this.isAnimatingEnvelope = true;
+    const wrap = document.getElementById("xmasEnvelopeWrap");
+    const stage = document.getElementById("xmasRevealedStage");
+    if (!wrap || !stage) {
+      this.isAnimatingEnvelope = false;
+      return;
+    }
+
+    wrap.classList.add("is-opening");
+
+    const t1 = setTimeout(() => {
+      wrap.classList.add("is-flap-open");
+    }, 200);
+
+    const t2 = setTimeout(() => {
+      wrap.classList.add("is-flap-behind");
+    }, 460);
+
+    const t3 = setTimeout(() => {
+      wrap.classList.add("is-extracting");
+    }, 680);
+
+    const t4 = setTimeout(() => {
+      wrap.classList.add("is-fading");
+    }, 1280);
+
+    const t5 = setTimeout(() => {
+      wrap.style.display = "none";
+      const tip = document.getElementById("xmasEnvTip");
+      if (tip) tip.style.display = "none";
+      stage.classList.add("show");
+      this.isAnimatingEnvelope = false;
+    }, 1820);
+
+    this.animTimers.push(t1, t2, t3, t4, t5);
+  },
+
   async redeemCode() {
+    this.clearAnimTimers();
     const raw = (document.getElementById("fRedeemCode")?.value || "").trim().toUpperCase();
     const resEl = document.getElementById("xmasRedeemResult");
     if (!resEl) return;
@@ -2895,12 +3070,50 @@ const puzzle = {
       return;
     }
 
+    const theme = found.theme || "parchment";
+    const themeBgMap = {
+      parchment: "#FAF6EE",
+      emerald: "#132A22",
+      burgundy: "#4A1219",
+      starlight: "#10192C",
+      honey: "#4d3509"
+    };
+    const themeTextMap = {
+      parchment: "#3b2818",
+      emerald: "#e2c275",
+      burgundy: "#ffd98e",
+      starlight: "#eef4ff",
+      honey: "#fff7e0"
+    };
+
     resEl.innerHTML = `
-      <div class="xmas-card-preview">
-        <img src="${app.esc(found.photoUrl)}" alt="">
-        <div style="font-size:12px;color:#524885;margin-bottom:4px">給 <strong>${app.esc(found.recipient)}</strong> 的聖誕卡片 ・ 序號：<code>${app.esc(found.code)}</code></div>
-        <p style="margin:6px 0 8px;font-size:15px;line-height:1.6">${app.esc(found.message)}</p>
-        <div style="text-align:right;font-size:13px;font-weight:600;color:#4b3f9a">—— 來自 ${app.esc(found.sender)}</div>
+      <div class="xmas-envelope-scene">
+        <div class="xmas-envelope-wrap" id="xmasEnvelopeWrap" role="button" tabindex="0" onclick="xmasPost.triggerEnvelopeUnseal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();xmasPost.triggerEnvelopeUnseal();}">
+          <div class="xmas-env-back"></div>
+          <div class="xmas-env-letter-slot" style="background:${themeBgMap[theme] || "#FAF6EE"};color:${themeTextMap[theme] || "#3b2818"};border:1.5px solid #e2c275;padding:14px">
+            <div style="font:italic 11px 'IM Fell English',serif;text-align:center;opacity:.8">Season's Greetings</div>
+            <div style="font-size:13px;font-weight:700;margin-top:8px">To：${app.esc(found.recipient)}</div>
+            <div style="font-size:12px;margin-top:6px;opacity:.85;line-height:1.5">${app.esc(found.message)}</div>
+          </div>
+          <div class="xmas-env-pocket"></div>
+          <div class="xmas-env-flap"></div>
+          <div class="xmas-wax-seal" title="點擊拆開火漆封蠟">❄</div>
+        </div>
+        <div class="xmas-env-tip" id="xmasEnvTip" onclick="xmasPost.triggerEnvelopeUnseal()">✦ 點擊金色火漆封蠟，開啟你的聖誕來信 ✦</div>
+      </div>
+
+      <div class="xmas-revealed-stage" id="xmasRevealedStage">
+        <div class="xmas-styled-card" data-theme="${app.esc(theme)}">
+          <span class="xmas-card-corner tl xmas-card-accent">❄</span>
+          <span class="xmas-card-corner tr xmas-card-accent">✦</span>
+          <span class="xmas-card-corner bl xmas-card-accent">✦</span>
+          <span class="xmas-card-corner br xmas-card-accent">❄</span>
+          <div class="xmas-card-en xmas-card-accent">Season's Greetings &amp; Warmest Wishes</div>
+          <img class="xmas-card-photo" src="${app.esc(found.photoUrl)}" alt="">
+          <div style="font-size:13.5px;font-weight:600"><span class="xmas-card-accent">給 </span><strong>${app.esc(found.recipient)}</strong><span class="xmas-card-accent"> 的聖誕卡片 ・ 序號：<code>${app.esc(found.code)}</code></span></div>
+          <div class="xmas-card-body">${app.esc(found.message)}</div>
+          <div class="xmas-card-sign"><span class="xmas-card-accent">—— 來自 </span>${app.esc(found.sender)}</div>
+        </div>
       </div>
     `;
   }
