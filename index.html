@@ -25,7 +25,7 @@
     header h1{margin:0;font:900 clamp(34px,8.5vw,58px)/1.2 "Noto Serif TC",serif;letter-spacing:.14em;color:var(--ink);text-shadow:0 2px 24px rgba(212,175,55,.32),0 0 2px rgba(255,248,230,.35)}
     header .sub{margin:8px 0 0;font-size:clamp(15px,3.8vw,20px);color:var(--gold);letter-spacing:.34em}
     header .en{margin:10px 0 0;color:var(--muted);font-size:17px}
-  /* 提案一：膠囊跟隨 + 滑動金色光條導覽列（桌機穩定置中） */
+    /* 提案一：膠囊跟隨 + 滑動金色光條導覽列（桌機穩定置中） */
     nav{position:relative;display:flex;width:fit-content;gap:4px;justify-content:center;align-items:center;margin:24px auto 14px;padding:5px;background:rgba(13,17,28,.82);border:1px solid rgba(212,175,55,.26);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,248,230,.08);max-width:100%}
     .nav-indicator{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:linear-gradient(180deg,rgba(226,194,117,.22),rgba(212,175,55,.1));border:1px solid rgba(226,194,117,.5);box-shadow:0 0 18px rgba(212,175,55,.22),inset 0 1px 0 rgba(255,248,225,.32);transition:transform .42s var(--ease-silky),width .42s var(--ease-silky);pointer-events:none;z-index:0}
     .nav-indicator::after{content:"";position:absolute;bottom:-1px;left:22%;right:22%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffe9a8,transparent);box-shadow:0 0 10px #e2c275}
@@ -86,23 +86,27 @@ nav button.admin-only small{display:block}
     .mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
     .mini img,.mini .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;cursor:zoom-in}
     .card-actions{display:flex;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(212,175,55,.25)}
-    .scroll-wrapper{position:relative;margin:10px auto 0;padding:0 18px;max-width:920px}
-    .scroll-roller{position:absolute;top:-8px;bottom:-8px;width:24px;border-radius:12px;background:linear-gradient(90deg,#1b153d,#483b8c 35%,#e6c27a 50%,#3a2e75 70%,#120d2b);border:1px solid var(--gold);box-shadow:0 0 18px rgba(0,0,0,.85);z-index:5;pointer-events:none}
-    .scroll-roller::before,.scroll-roller::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:30px;height:14px;border-radius:4px;background:radial-gradient(circle at 30% 30%,#ffe6a8,#b88a38);border:1px solid #593e10}
+    .scroll-wrapper{position:relative;margin:12px auto 0;padding:0 20px;max-width:920px}
+    .scroll-roller{position:absolute;top:-8px;bottom:-8px;width:24px;border-radius:12px;background:linear-gradient(90deg,#111624,#2b354d 28%,#d8b566 50%,#263047 72%,#0b0f19);border:1px solid rgba(226,194,117,.75);box-shadow:0 0 22px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,248,225,.35);z-index:5;pointer-events:none}
+    .scroll-roller::before,.scroll-roller::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:30px;height:14px;border-radius:4px;background:radial-gradient(circle at 35% 30%,#fff0be,#b98b32 72%,#6e4d12);border:1px solid #4d350b;box-shadow:0 2px 6px rgba(0,0,0,.7)}
     .scroll-roller::before{top:-10px}.scroll-roller::after{bottom:-10px}
     .scroll-roller.left{left:4px}.scroll-roller.right{right:4px}
-    .map-viewport{position:relative;aspect-ratio:16/11;min-height:360px;border-radius:4px;overflow:hidden;border-top:2px solid rgba(230,194,122,.55);border-bottom:2px solid rgba(230,194,122,.55);background:radial-gradient(circle at 50% 45%,rgba(62,51,138,.48),rgba(22,17,56,.92) 72%,rgba(11,8,32,.98));box-shadow:inset 24px 0 36px rgba(5,3,18,.9),inset -24px 0 36px rgba(5,3,18,.9),0 12px 30px rgba(0,0,0,.75);touch-action:none;user-select:none}
-    .map-stage{position:absolute;inset:0;transform-origin:center center;transition:transform .2s ease-out}
+    .map-viewport{position:relative;aspect-ratio:16/11;min-height:360px;border-radius:6px;overflow:hidden;border-top:2px solid rgba(226,194,117,.58);border-bottom:2px solid rgba(226,194,117,.58);background:radial-gradient(circle at 50% 46%,rgba(34,46,74,.62),rgba(15,20,33,.95) 68%,rgba(8,11,19,.99));box-shadow:inset 28px 0 42px rgba(4,6,12,.92),inset -28px 0 42px rgba(4,6,12,.92),inset 0 0 60px rgba(212,175,55,.07),0 16px 38px rgba(0,0,0,.78);touch-action:none;user-select:none}
+    .map-stage{position:absolute;inset:0;transform-origin:center center;transition:transform .24s var(--ease-silky)}
     .map-stage.dragging{transition:none;cursor:grabbing}
     .map-stage svg{width:100%;height:100%;display:block}
-    .map-controls{position:absolute;top:12px;right:16px;display:flex;gap:6px;z-index:6}
-    .map-controls button{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:rgba(18,14,48,.85);color:var(--gold);font:700 18px/1 sans-serif;cursor:pointer;display:grid;place-items:center}
-    .map-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(12,10,38,.82);border:1px solid rgba(230,194,122,.4);color:var(--gold);font-size:12px;padding:3px 12px;border-radius:20px;pointer-events:none;z-index:4;white-space:nowrap}
-    .pin{position:absolute;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;color:#fff6dc;font:600 13px/1.2 "Noto Serif TC",serif;text-align:center;padding:4px;min-width:44px;min-height:44px;z-index:3}
-    .pin i{display:block;margin:0 auto 3px;width:15px;height:15px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#8b6eff;border:2px solid var(--gold);box-shadow:0 0 8px rgba(230,194,122,.7)}
-    .pin span{display:inline-block;background:rgba(14,11,42,.88);border:1px solid rgba(230,194,122,.4);padding:1px 5px;border-radius:4px;font-size:11px;white-space:nowrap;opacity:.88;transition:all .2s}
-    .pin:hover,.pin[aria-pressed="true"]{z-index:10}.pin:hover span,.pin[aria-pressed="true"] span{font-size:13px;padding:2px 8px;opacity:1;border-color:var(--gold);color:var(--gold);background:rgba(34,26,84,.96);box-shadow:0 0 12px rgba(230,194,122,.5)}
-    .pin[aria-pressed="true"] span{border-color:var(--gold);color:var(--gold);background:rgba(34,26,84,.95)}
+    .map-controls{position:absolute;top:12px;right:14px;display:flex;gap:6px;z-index:6}
+    .map-controls button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,194,117,.55);background:rgba(13,18,30,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--gold);font:700 16px/1 sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.55);transition:transform .2s,border-color .2s,background .2s}
+    .map-controls button:hover{transform:scale(1.06);border-color:var(--gold);background:rgba(28,36,56,.92)}
+    .map-region-badge{position:absolute;top:12px;left:14px;z-index:5;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(13,18,30,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(226,194,117,.38);color:var(--gold);font:600 12.5px/1.3 "Noto Serif TC",serif;letter-spacing:.06em;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+    .map-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(12,16,28,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(226,194,117,.35);color:var(--gold);font-size:12px;padding:3px 13px;border-radius:999px;pointer-events:none;z-index:4;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+    .pin{position:absolute;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;color:var(--ink);font:600 12.5px/1.2 "Noto Serif TC",serif;text-align:center;padding:4px;min-width:44px;min-height:44px;z-index:3;transition:transform .22s var(--ease-silky)}
+    .pin i{position:relative;display:block;margin:0 auto 4px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff4cf,#d9b15f 55%,#7c5819);border:1.5px solid #fff2c6;box-shadow:0 0 0 3px rgba(212,175,55,.22),0 3px 10px rgba(0,0,0,.75);transition:transform .24s var(--ease-silky),box-shadow .24s}
+    .pin i::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(40,26,4,.45)}
+    .pin span{display:inline-block;background:rgba(13,18,30,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(226,194,117,.32);color:#e9e3d5;padding:1.5px 6px;border-radius:5px;font-size:11px;white-space:nowrap;opacity:.9;transition:all .22s var(--ease-silky);box-shadow:0 3px 10px rgba(0,0,0,.55)}
+    .pin:hover,.pin[aria-pressed="true"]{z-index:10}
+    .pin:hover i,.pin[aria-pressed="true"] i{transform:scale(1.22);background:radial-gradient(circle at 35% 32%,#ffffff,#ffe294 52%,#b88428);box-shadow:0 0 0 5px rgba(226,194,117,.32),0 0 18px rgba(255,226,148,.85)}
+    .pin:hover span,.pin[aria-pressed="true"] span{font-size:12.5px;padding:2px 8px;opacity:1;border-color:var(--gold);color:var(--gold);background:rgba(22,29,48,.96);box-shadow:0 0 14px rgba(212,175,55,.38)}
     .spot{margin-top:24px;padding:22px;background:rgba(16,21,34,.82);border:1px solid rgba(212,175,55,.26);border-top:3px solid var(--gold);border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,248,230,.1)}
     .spot-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .spot h3{margin:0;font:900 21px/1.3 "Noto Serif TC",serif;color:var(--gold)}
@@ -236,7 +240,7 @@ nav button.admin-only small{display:block}
       .puzzle-nav-btn{width:26px;height:26px;font-size:14px}
       .puzzle-tray{min-height:56px;gap:6px}
     }
-   @media(max-width:600px){
+    @media(max-width:600px){
   nav{display:flex;width:100%;margin:20px auto 12px;flex-wrap:nowrap;gap:2px;padding:4px}
   nav button{flex:1 1 0;min-width:0;padding:6px 4px 7px;font-size:13px}
   nav button small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -247,6 +251,9 @@ nav button.admin-only small{display:block}
   .scroll-roller::before,.scroll-roller::after{width:16px;height:10px}
   .scroll-roller::before{top:-4px}.scroll-roller::after{bottom:-4px}
   .map-viewport{aspect-ratio:1/1;min-height:340px}
+  .map-controls{top:10px;right:10px;gap:4px}
+  .map-controls button{width:30px;height:30px;font-size:14px}
+  .map-region-badge{top:10px;left:10px;font-size:11px;padding:3px 9px}
   .snap{grid-template-columns:repeat(2,1fr);gap:14px 10px}
   .cards{grid-template-columns:repeat(2,1fr);gap:12px}
   .card{padding:8px;border-top-width:6px}
@@ -255,11 +262,11 @@ nav button.admin-only small{display:block}
   .card .ttl{font-size:12px;margin:2px 0 8px}
   .mini{gap:4px}
   .card-actions .btn-sm{padding:3px 6px;font-size:12px}
-  .pin{padding:2px;min-width:32px;min-height:32px}
-  .pin i{width:11px;height:11px;margin-bottom:1px;border-width:1.5px}
-  .pin span{font-size:9px;padding:0px 3px;max-width:64px;overflow:hidden;text-overflow:ellipsis;opacity:.82}
+  .pin{padding:2px;min-width:34px;min-height:34px}
+  .pin i{width:12px;height:12px;margin-bottom:2px}
+  .pin span{font-size:9.5px;padding:1px 4px;max-width:68px;overflow:hidden;text-overflow:ellipsis;opacity:.86}
   .pin[aria-pressed="true"] span,.pin:hover span{font-size:11px;padding:2px 6px;max-width:none;opacity:1}
-  .map-hint{font-size:11px;padding:2px 8px}
+  .map-hint{font-size:10.5px;padding:2px 9px;bottom:8px}
 }
     /* ✦ 1. 時光器：隨機回顧活動按鈕與高亮動畫 */
 .timeturner-wrap{display:flex;justify-content:center;margin:0 0 24px}
@@ -409,10 +416,11 @@ nav button.admin-only small{display:block}
       <div class="scroll-roller left"></div>
       <div class="scroll-roller right"></div>
       <div class="map-viewport" id="mapViewport">
+        <div class="map-region-badge" id="mapRegionBadge">✦ 霍格華茲</div>
         <div class="map-controls">
-          <button type="button" onclick="mapCtrl.zoom(0.25)">＋</button>
-          <button type="button" onclick="mapCtrl.zoom(-0.25)">－</button>
-          <button type="button" onclick="mapCtrl.reset()">⟲</button>
+          <button type="button" aria-label="放大地圖" onclick="mapCtrl.zoom(0.25)">＋</button>
+          <button type="button" aria-label="縮小地圖" onclick="mapCtrl.zoom(-0.25)">－</button>
+          <button type="button" aria-label="重設地圖視角" onclick="mapCtrl.reset()">⟲</button>
         </div>
         <div class="map-stage" id="mapStage">
         <svg viewBox="0 0 800 550" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -989,129 +997,229 @@ async uploadPortrait(e) {
   async deleteWizard(id) { if (confirm("確定刪除此巫師檔案？")) { this.data.wizards = this.data.wizards.filter((w) => w.id !== id); await this.persist(); } },
   activeRegion: "霍格華茲",
   getRegionSvg(region) {
+    const enMap = {
+      "霍格華茲": "Hogwarts Castle & Grounds",
+      "城堡主樓": "Grand Staircase & Main Keep",
+      "活米村": "Hogsmeade Village",
+      "夜行巷": "Knockturn Alley",
+      "斜角巷": "Diagon Alley",
+      "黑湖": "The Great Black Lake",
+      "魔法部": "Ministry of Magic",
+      "其他秘境": "Secret Realms & Sanctuaries"
+    };
+    const subEn = enMap[region] || "Magical Territory";
+
     const baseFrame = `
       <defs>
-        <radialGradient id="gGlow" cx="50%" cy="48%" r="48%"><stop offset="0%" stop-color="#e6c27a" stop-opacity="0.22"/><stop offset="65%" stop-color="#8a6eff" stop-opacity="0.08"/><stop offset="100%" stop-color="#0b0820" stop-opacity="0"/></radialGradient>
-        <linearGradient id="wGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#282275" stop-opacity="0.55"/><stop offset="100%" stop-color="#0b0822" stop-opacity="0.96"/></linearGradient>
+        <radialGradient id="gGlow" cx="50%" cy="46%" r="52%">
+          <stop offset="0%" stop-color="#e2c275" stop-opacity="0.18"/>
+          <stop offset="55%" stop-color="#3a5282" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#090c14" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="archFill" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1b2438" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#0f1522" stop-opacity="0.98"/>
+        </linearGradient>
+        <linearGradient id="roofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2a3652" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#131929" stop-opacity="0.98"/>
+        </linearGradient>
+        <linearGradient id="wGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1d3554" stop-opacity="0.68"/>
+          <stop offset="55%" stop-color="#111d30" stop-opacity="0.88"/>
+          <stop offset="100%" stop-color="#090e1a" stop-opacity="0.98"/>
+        </linearGradient>
+        <pattern id="parchGrid" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#e2c275" stroke-opacity="0.06" stroke-width="0.7"/>
+          <circle cx="80" cy="80" r="1" fill="#e2c275" fill-opacity="0.14"/>
+        </pattern>
       </defs>
-      <rect x="20" y="16" width="760" height="518" rx="6" fill="none" stroke="#e6c27a" stroke-opacity="0.35" stroke-width="1.2"/>
-      <rect x="26" y="22" width="748" height="506" rx="4" fill="none" stroke="#e6c27a" stroke-opacity="0.18" stroke-width="0.8" stroke-dasharray="6 4"/>
-      <circle cx="400" cy="260" r="260" fill="url(#gGlow)"/>
-      <g transform="translate(76,68)" stroke="#e6c27a" stroke-opacity="0.5" fill="none">
-        <circle r="20" stroke-width="0.8"/><path d="M0 -25 L3 -5 L23 0 L3 5 L0 25 L-3 5 L-23 0 L-3 -5 Z" fill="#e6c27a" fill-opacity="0.15"/>
-        <text x="0" y="-28" text-anchor="middle" fill="#e6c27a" font-size="9" font-family="IM Fell English,serif">N</text>
+      <rect x="0" y="0" width="800" height="550" fill="url(#parchGrid)"/>
+      <circle cx="400" cy="265" r="285" fill="url(#gGlow)"/>
+      <rect x="20" y="16" width="760" height="518" rx="8" fill="none" stroke="#e2c275" stroke-opacity="0.34" stroke-width="1.2"/>
+      <rect x="27" y="23" width="746" height="504" rx="5" fill="none" stroke="#e2c275" stroke-opacity="0.16" stroke-width="0.8" stroke-dasharray="6 4"/>
+      <g fill="none" stroke="#e2c275" stroke-opacity="0.45" stroke-width="1">
+        <path d="M27 42 L45 23 M755 23 L773 42 M27 508 L45 527 M755 527 L773 508"/>
+        <circle cx="38" cy="34" r="2.2" fill="#e2c275"/><circle cx="762" cy="34" r="2.2" fill="#e2c275"/>
+        <circle cx="38" cy="516" r="2.2" fill="#e2c275"/><circle cx="762" cy="516" r="2.2" fill="#e2c275"/>
+      </g>
+      <g transform="translate(74,70)" stroke="#e2c275" stroke-opacity="0.52" fill="none">
+        <circle r="22" stroke-width="0.9"/><circle r="16" stroke-width="0.6" stroke-dasharray="2 2"/>
+        <path d="M0 -28 L3.5 -5.5 L26 0 L3.5 5.5 L0 28 L-3.5 5.5 L-26 0 L-3.5 -5.5 Z" fill="#e2c275" fill-opacity="0.16"/>
+        <path d="M-13 -13 L13 13 M13 -13 L-13 13" stroke-opacity="0.3" stroke-width="0.7"/>
+        <text x="0" y="-31" text-anchor="middle" fill="#e2c275" font-size="9" font-family="IM Fell English,serif">N</text>
       </g>`;
 
     const scenes = {
       "霍格華茲": `
-        <path d="M180 490 Q240 410 310 355" stroke="#e6c27a" stroke-width="10" stroke-opacity="0.45" fill="none"/>
-        <path d="M180 490 Q240 410 310 355" stroke="#181344" stroke-width="6" fill="none"/>
-        <g stroke="#e6c27a" stroke-opacity="0.32" fill="none">
-          <path d="M620 360 l-10 20 h20 z M655 375 l-12 24 h24 z M685 350 l-10 20 h20 z M640 420 l-11 22 h22 z"/>
-          <path d="M240 105 Q320 85 400 100 Q480 85 560 105" stroke-dasharray="4 4"/>
+        <path d="M35 230 Q120 145 215 205 Q280 165 340 195 M475 190 Q565 135 660 195 Q715 165 765 210" fill="none" stroke="#e2c275" stroke-opacity="0.22" stroke-width="1.2"/>
+        <path d="M210 95 Q400 58 590 95" fill="none" stroke="#e2c275" stroke-opacity="0.26" stroke-width="0.9" stroke-dasharray="3 5"/>
+        <g stroke="#e2c275" stroke-opacity="0.34" fill="#111726" stroke-width="1">
+          <path d="M595 345 l-11 22 h22 z M595 358 l-14 26 h28 z"/>
+          <path d="M635 332 l-12 24 h24 z M635 346 l-15 28 h30 z"/>
+          <path d="M675 350 l-11 22 h22 z M675 363 l-14 26 h28 z"/>
+          <path d="M712 372 l-10 20 h20 z M712 384 l-13 24 h26 z"/>
+          <path d="M618 408 l-12 24 h24 z M618 422 l-15 28 h30 z"/>
         </g>
-        <g stroke="#e6c27a" stroke-width="1.4" fill="#181344" fill-opacity="0.92">
-          <path d="M260 340 Q400 315 540 340 L525 370 Q400 350 275 370 Z" fill="#110d33"/>
-          <rect x="372" y="165" width="56" height="175"/><polygon points="366,165 400,98 434,165"/>
-          <rect x="295" y="235" width="77" height="105"/><polygon points="290,235 333,185 377,235"/>
-          <rect x="428" y="245" width="92" height="95"/><polygon points="424,245 474,195 524,245"/>
-          <g fill="#ffe099" stroke="none" opacity="0.85"><rect x="396" y="190" width="8" height="20" rx="3"/><rect x="455" y="275" width="8" height="18" rx="3"/><rect x="480" y="275" width="8" height="18" rx="3"/><rect x="320" y="265" width="7" height="16" rx="3"/></g>
+        <path d="M165 492 C215 445, 250 405, 315 368" stroke="#e2c275" stroke-opacity="0.35" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M165 492 C215 445, 250 405, 315 368" stroke="#101624" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="10 6"/>
+        <g stroke="#e2c275" stroke-width="1.25" fill="url(#archFill)" stroke-linejoin="round">
+          <path d="M235 348 Q400 322 565 348 L545 384 Q400 364 255 384 Z" fill="#0d121f"/>
+          <path d="M280 356 L305 376 M365 348 L385 370 M445 348 L430 370 M515 355 L495 376" stroke-opacity="0.28" stroke-width="0.9"/>
+          <rect x="268" y="228" width="28" height="120"/><polygon points="263,228 282,175 301,228" fill="url(#roofGrad)"/>
+          <rect x="296" y="242" width="74" height="106"/><polygon points="291,242 333,194 375,242" fill="url(#roofGrad)"/>
+          <rect x="370" y="162" width="60" height="186"/>
+          <polygon points="363,162 400,88 437,162" fill="url(#roofGrad)"/>
+          <line x1="400" y1="88" x2="400" y2="70" stroke-width="1.4"/><circle cx="400" cy="68" r="2.2" fill="#ffe6a3"/>
+          <rect x="430" y="248" width="92" height="100"/><polygon points="426,248 476,200 526,248" fill="url(#roofGrad)"/>
+          <rect x="522" y="218" width="26" height="130"/><polygon points="517,218 535,168 553,218" fill="url(#roofGrad)"/>
+          <g fill="#ffe4a0" stroke="none" opacity="0.88">
+            <path d="M395 196 a5 5 0 0 1 10 0 v15 h-10 z"/>
+            <path d="M395 232 a5 5 0 0 1 10 0 v15 h-10 z"/>
+            <path d="M315 272 a4 4 0 0 1 8 0 v13 h-8 z"/>
+            <path d="M342 272 a4 4 0 0 1 8 0 v13 h-8 z"/>
+            <path d="M452 276 a4.5 4.5 0 0 1 9 0 v14 h-9 z"/>
+            <path d="M474 276 a4.5 4.5 0 0 1 9 0 v14 h-9 z"/>
+            <path d="M496 276 a4.5 4.5 0 0 1 9 0 v14 h-9 z"/>
+          </g>
         </g>
-        <g stroke="#e6c27a" stroke-width="1.3" fill="#1b154a"><rect x="572" y="392" width="44" height="32"/><polygon points="567,392 594,368 621,392"/><circle cx="630" cy="420" r="7" stroke-opacity="0.6"/></g>`,
+        <g stroke="#e2c275" stroke-width="1.2" fill="url(#archFill)">
+          <rect x="655" y="405" width="48" height="34" rx="2"/>
+          <polygon points="649,405 679,378 709,405" fill="url(#roofGrad)"/>
+          <rect x="692" y="376" width="7" height="18"/>
+          <circle cx="679" cy="420" r="5" fill="#ffe4a0" fill-opacity="0.7" stroke="none"/>
+          <ellipse cx="722" cy="436" rx="7" ry="5" fill="#d98a3c" fill-opacity="0.45"/>
+          <ellipse cx="736" cy="441" rx="6" ry="4.5" fill="#d98a3c" fill-opacity="0.45"/>
+        </g>`,
 
       "城堡主樓": `
-        <g stroke="#e6c27a" stroke-width="1.4" fill="#161140" fill-opacity="0.9">
-          <path d="M365 55 L415 55 L455 110 L565 110 L615 260 L660 285 L660 340 L575 340 L545 495 L255 495 L285 260 L335 110 Z"/>
-          <line x1="335" y1="145" x2="555" y2="145" stroke-opacity="0.4"/><line x1="310" y1="215" x2="585" y2="215" stroke-opacity="0.4"/>
-          <line x1="285" y1="285" x2="660" y2="285" stroke-opacity="0.45"/><line x1="275" y1="355" x2="570" y2="355" stroke-opacity="0.55" stroke-width="1.6"/>
-          <line x1="265" y1="425" x2="555" y2="425" stroke-opacity="0.45"/>
-          <path d="M380 145 L440 215 M440 215 L370 285 M370 285 L450 355 M450 355 L380 425" stroke-opacity="0.75" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <g stroke="#e2c275" stroke-width="1.35" fill="url(#archFill)" stroke-linejoin="round">
+          <path d="M355 52 L425 52 L468 112 L575 112 L625 255 L672 282 L672 345 L580 345 L550 498 L250 498 L280 255 L328 112 Z"/>
+          <line x1="328" y1="146" x2="565" y2="146" stroke-opacity="0.5"/>
+          <line x1="304" y1="216" x2="596" y2="216" stroke-opacity="0.5"/>
+          <line x1="280" y1="286" x2="672" y2="286" stroke-opacity="0.55"/>
+          <line x1="270" y1="356" x2="574" y2="356" stroke-opacity="0.6" stroke-width="1.5"/>
+          <line x1="260" y1="426" x2="560" y2="426" stroke-opacity="0.5"/>
+          <rect x="366" y="146" width="96" height="280" fill="#0d121f" stroke-opacity="0.35"/>
+          <path d="M372 152 L456 210 M456 222 L372 280 M372 292 L456 350 M456 362 L372 420" stroke="#ffe4a0" stroke-opacity="0.72" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <g fill="#ffe4a0" fill-opacity="0.22" stroke="#e2c275" stroke-opacity="0.5" stroke-width="0.9">
+            <path d="M312 186 a8 8 0 0 1 16 0 v20 h-16 z"/>
+            <path d="M512 186 a8 8 0 0 1 16 0 v20 h-16 z"/>
+            <path d="M298 326 a8 8 0 0 1 16 0 v20 h-16 z"/>
+            <path d="M524 326 a8 8 0 0 1 16 0 v20 h-16 z"/>
+          </g>
         </g>
-        <g stroke="#e6c27a" stroke-width="1.2" fill="#181344"><rect x="155" y="345" width="75" height="42" rx="6"/><polygon points="155,345 192,325 230,345"/></g>`,
+        <g stroke="#e2c275" stroke-width="1.2" fill="url(#archFill)">
+          <path d="M135 388 v-28 a42 26 0 0 1 84 0 v28 z"/>
+          <line x1="177" y1="334" x2="177" y2="388" stroke-opacity="0.45"/>
+          <line x1="155" y1="340" x2="155" y2="388" stroke-opacity="0.35"/>
+          <line x1="199" y1="340" x2="199" y2="388" stroke-opacity="0.35"/>
+        </g>`,
 
       "活米村": `
-        <path d="M365 495 L380 315 L315 140 M380 315 L445 120" stroke="#e6c27a" stroke-opacity="0.55" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M365 495 L380 315 L315 140 M380 315 L445 120" stroke="#181344" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <g stroke="#e6c27a" stroke-width="1.2" fill="#1b154a">
-          <rect x="135" y="165" width="54" height="44"/><polygon points="130,165 162,135 194,165"/>
-          <rect x="330" y="75" width="46" height="34"/><polygon points="326,75 353,55 380,75"/>
-          <rect x="315" y="130" width="48" height="36"/><polygon points="310,130 339,110 368,130"/>
-          <rect x="255" y="195" width="52" height="38"/><polygon points="250,195 281,172 312,195"/>
-          <rect x="295" y="255" width="54" height="40"/><polygon points="290,255 322,232 354,255"/>
-          <rect x="280" y="315" width="54" height="40"/><polygon points="275,315 307,292 339,315"/>
-          <rect x="245" y="380" width="54" height="40"/><polygon points="240,380 272,358 304,380"/>
-          <rect x="445" y="95" width="50" height="38"/><polygon points="440,95 470,74 500,95"/>
-          <rect x="420" y="160" width="52" height="38"/><polygon points="415,160 446,138 477,160"/>
-          <rect x="405" y="225" width="52" height="38"/><polygon points="400,225 431,204 462,225"/>
-          <rect x="415" y="290" width="52" height="38"/><polygon points="410,290 441,268 472,290"/>
-          <rect x="430" y="355" width="54" height="40"/><polygon points="425,355 457,332 489,355"/>
+        <path d="M362 498 L380 315 L312 135 M380 315 L448 118" stroke="#e2c275" stroke-opacity="0.45" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M362 498 L380 315 L312 135 M380 315 L448 118" stroke="#101624" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M362 498 L380 315 L312 135 M380 315 L448 118" stroke="#e2c275" stroke-opacity="0.25" stroke-width="1.2" fill="none" stroke-dasharray="4 8"/>
+        <path d="M85 245 Q155 185 235 235" fill="none" stroke="#e2c275" stroke-opacity="0.3" stroke-width="1.2"/>
+        <g stroke="#e2c275" stroke-width="1.2" fill="url(#archFill)">
+          <rect x="132" y="168" width="54" height="44"/><polygon points="126,168 159,134 192,168" fill="url(#roofGrad)"/>
+          <line x1="146" y1="184" x2="172" y2="196" stroke-opacity="0.6"/><line x1="172" y1="184" x2="146" y2="196" stroke-opacity="0.6"/>
         </g>
-        <path d="M490 435 Q525 400 560 440 T610 415" stroke="#e6c27a" stroke-opacity="0.55" stroke-width="1.6" fill="none"/>`,
+        <g stroke="#e2c275" stroke-width="1.15" fill="url(#archFill)">
+          <g><rect x="328" y="76" width="46" height="34"/><polygon points="323,76 351,54 379,76" fill="url(#roofGrad)"/><rect x="346" y="88" width="8" height="10" fill="#ffe4a0" fill-opacity="0.7" stroke="none"/></g>
+          <g><rect x="312" y="132" width="48" height="36"/><polygon points="307,132 336,110 365,132" fill="url(#roofGrad)"/><rect x="331" y="145" width="9" height="10" fill="#ffe4a0" fill-opacity="0.7" stroke="none"/></g>
+          <g><rect x="252" y="196" width="52" height="38"/><polygon points="247,196 278,172 309,196" fill="url(#roofGrad)"/><rect x="272" y="210" width="10" height="10" fill="#ffe4a0" fill-opacity="0.7" stroke="none"/></g>
+          <g><rect x="292" y="256" width="54" height="40"/><polygon points="287,256 319,232 351,256" fill="url(#roofGrad)"/><rect x="313" y="270" width="10" height="11" fill="#ffe4a0" fill-opacity="0.75" stroke="none"/></g>
+          <g><rect x="278" y="316" width="54" height="40"/><polygon points="273,316 305,292 337,316" fill="url(#roofGrad)"/><rect x="299" y="330" width="10" height="11" fill="#ffe4a0" fill-opacity="0.75" stroke="none"/></g>
+          <g><rect x="242" y="382" width="54" height="40"/><polygon points="237,382 269,358 301,382" fill="url(#roofGrad)"/><rect x="263" y="396" width="10" height="11" fill="#ffe4a0" fill-opacity="0.7" stroke="none"/></g>
+          <g><rect x="444" y="96" width="50" height="38"/><polygon points="439,96 469,74 499,96" fill="url(#roofGrad)"/><rect x="464" y="110" width="9" height="10" fill="#ffe4a0" fill-opacity="0.7" stroke="none"/></g>
+          <g><rect x="420" y="160" width="52" height="38"/><polygon points="415,160 446,138 477,160" fill="url(#roofGrad)"/><rect x="441" y="174" width="10" height="10" fill="#ffe4a0" fill-opacity="0.75" stroke="none"/></g>
+          <g><rect x="405" y="226" width="52" height="38"/><polygon points="400,226 431,204 462,226" fill="url(#roofGrad)"/><rect x="426" y="240" width="10" height="10" fill="#ffe4a0" fill-opacity="0.7" stroke="none"/></g>
+          <g><rect x="415" y="290" width="52" height="38"/><polygon points="410,290 441,268 472,290" fill="url(#roofGrad)"/><rect x="436" y="304" width="10" height="10" fill="#ffe4a0" fill-opacity="0.7" stroke="none"/></g>
+          <g><rect x="430" y="356" width="54" height="40"/><polygon points="425,356 457,332 489,356" fill="url(#roofGrad)"/><rect x="451" y="370" width="10" height="11" fill="#ffe4a0" fill-opacity="0.75" stroke="none"/></g>
+        </g>
+        <path d="M495 442 Q530 404 568 446 T625 418" stroke="#e2c275" stroke-opacity="0.55" stroke-width="1.8" fill="none"/>
+        <circle cx="532" cy="424" r="3" fill="#e2c275" fill-opacity="0.6"/><circle cx="585" cy="436" r="3" fill="#e2c275" fill-opacity="0.6"/>`,
 
       "夜行巷": `
-        <path d="M355 495 L385 170 L415 170 L445 495 Z" fill="#100c2e" stroke="#e6c27a" stroke-opacity="0.4"/>
-        <g stroke="#e6c27a" stroke-width="1.2" fill="#15103b">
-          <polygon points="180,495 200,130 355,165 340,495"/>
-          <polygon points="620,495 600,130 445,165 460,495"/>
-          <rect x="335" y="210" width="130" height="110" fill="#1c154d"/><polygon points="325,210 400,160 475,210"/>
-          <path d="M380 320 L380 265 Q400 245 420 265 L420 320 Z" fill="#0d0a26"/>
-          <circle cx="360" cy="255" r="10" fill="#ffe099" fill-opacity="0.25"/><circle cx="440" cy="255" r="10" fill="#ffe099" fill-opacity="0.25"/>
+        <path d="M350 498 L384 168 L416 168 L450 498 Z" fill="#0b0f1a" stroke="#e2c275" stroke-opacity="0.38"/>
+        <g stroke="#e2c275" stroke-width="1.2" fill="url(#archFill)">
+          <polygon points="175,498 198,125 352,162 338,498"/>
+          <polygon points="625,498 602,125 448,162 462,498"/>
+          <rect x="330" y="206" width="140" height="118" fill="#141b2d"/>
+          <polygon points="320,206 400,154 480,206" fill="url(#roofGrad)"/>
+          <path d="M380 324 L380 264 Q400 244 420 264 L420 324 Z" fill="#090c14"/>
+          <rect x="344" y="242" width="24" height="32" rx="2" fill="#ffe4a0" fill-opacity="0.18"/>
+          <rect x="432" y="242" width="24" height="32" rx="2" fill="#ffe4a0" fill-opacity="0.18"/>
         </g>`,
 
       "斜角巷": `
-        <path d="M365 495 C375 380, 415 310, 405 220 C400 180, 420 155, 435 140" stroke="#e6c27a" stroke-opacity="0.5" stroke-width="24" fill="none" stroke-linecap="round"/>
-        <path d="M365 495 C375 380, 415 310, 405 220 C400 180, 420 155, 435 140" stroke="#14103a" stroke-width="18" fill="none" stroke-linecap="round"/>
-        <g stroke="#e6c27a" stroke-width="1.3" fill="#1b154a">
-          <rect x="375" y="85" width="120" height="62"/><polygon points="365,85 435,45 505,85"/>
-          <line x1="395" y1="85" x2="395" y2="147"/><line x1="422" y1="85" x2="422" y2="147"/><line x1="448" y1="85" x2="448" y2="147"/><line x1="475" y1="85" x2="475" y2="147"/>
-          <rect x="295" y="185" width="85" height="58"/><polygon points="290,185 337,158 385,185"/>
-          <rect x="445" y="185" width="85" height="58"/><polygon points="440,185 487,158 535,185"/>
-          <rect x="280" y="325" width="85" height="58"/><polygon points="275,325 322,298 370,325"/>
-          <rect x="445" y="275" width="85" height="58"/><polygon points="440,275 487,248 535,275"/>
-          <rect x="465" y="365" width="90" height="58"/><polygon points="460,365 510,338 560,365"/>
+        <path d="M362 498 C374 380, 416 310, 405 220 C400 180, 420 155, 435 140" stroke="#e2c275" stroke-opacity="0.45" stroke-width="26" fill="none" stroke-linecap="round"/>
+        <path d="M362 498 C374 380, 416 310, 405 220 C400 180, 420 155, 435 140" stroke="#101624" stroke-width="20" fill="none" stroke-linecap="round"/>
+        <g stroke="#e2c275" stroke-width="1.25" fill="url(#archFill)">
+          <rect x="372" y="84" width="126" height="64"/>
+          <polygon points="362,84 435,44 508,84" fill="url(#roofGrad)"/>
+          <path d="M412 56 a23 14 0 0 1 46 0" fill="none"/>
+          <line x1="392" y1="84" x2="392" y2="148"/><line x1="420" y1="84" x2="420" y2="148"/><line x1="450" y1="84" x2="450" y2="148"/><line x1="478" y1="84" x2="478" y2="148"/>
+          <g><rect x="292" y="185" width="86" height="58"/><polygon points="287,185 335,156 383,185" fill="url(#roofGrad)"/><rect x="315" y="210" width="18" height="16" fill="#ffe4a0" fill-opacity="0.45" stroke="none"/></g>
+          <g><rect x="446" y="185" width="86" height="58"/><polygon points="441,185 489,156 537,185" fill="url(#roofGrad)"/><rect x="476" y="210" width="18" height="16" fill="#ffe4a0" fill-opacity="0.45" stroke="none"/></g>
+          <g><rect x="278" y="325" width="86" height="58"/><polygon points="273,325 321,296 369,325" fill="url(#roofGrad)"/><rect x="304" y="350" width="18" height="16" fill="#ffe4a0" fill-opacity="0.45" stroke="none"/></g>
+          <g><rect x="446" y="275" width="86" height="58"/><polygon points="441,275 489,246 537,275" fill="url(#roofGrad)"/><rect x="476" y="300" width="18" height="16" fill="#ffe4a0" fill-opacity="0.45" stroke="none"/></g>
+          <g><rect x="466" y="365" width="92" height="58"/><polygon points="461,365 512,336 563,365" fill="url(#roofGrad)"/><rect x="498" y="390" width="20" height="16" fill="#ffe4a0" fill-opacity="0.45" stroke="none"/></g>
         </g>`,
 
       "黑湖": `
-        <path d="M90 120 Q280 95 480 125 T730 160 L740 495 L80 495 Z" fill="url(#wGrad)" stroke="#e6c27a" stroke-opacity="0.35"/>
-        <g stroke="#e6c27a" stroke-opacity="0.4" fill="none">
-          <path d="M130 195 Q240 175 350 205" stroke-width="1.3"/>
-          <path d="M320 275 Q440 255 560 285" stroke-dasharray="5 5"/>
-          <path d="M380 430 Q370 385 385 350 M420 435 Q435 390 415 355 M490 430 Q480 390 495 360" stroke-width="1.4"/>
+        <path d="M85 118 Q280 92 480 122 T735 158 L745 498 L75 498 Z" fill="url(#wGrad)" stroke="#e2c275" stroke-opacity="0.34"/>
+        <g stroke="#e2c275" stroke-opacity="0.32" fill="none">
+          <path d="M125 190 Q240 170 355 200" stroke-width="1.3"/>
+          <path d="M310 272 Q445 250 575 282" stroke-dasharray="6 5"/>
+          <path d="M165 340 Q275 325 385 348" stroke-opacity="0.22"/>
+          <path d="M378 445 Q366 398 384 360 M418 450 Q435 402 414 365 M492 442 Q480 398 496 365 M525 452 Q538 410 520 375" stroke-width="1.4" stroke-linecap="round"/>
         </g>
-        <g stroke="#e6c27a" stroke-width="1.3" fill="#110d33">
-          <rect x="595" y="345" width="55" height="95"/><polygon points="590,345 622,300 655,345"/>
-          <rect x="650" y="370" width="38" height="70"/><polygon points="646,370 669,335 692,370"/>
+        <g stroke="#e2c275" stroke-width="1.25" fill="url(#archFill)">
+          <rect x="595" y="344" width="56" height="98"/><polygon points="590,344 623,296 656,344" fill="url(#roofGrad)"/>
+          <rect x="651" y="370" width="38" height="72"/><polygon points="647,370 670,334 693,370" fill="url(#roofGrad)"/>
+          <circle cx="623" cy="378" r="7" fill="#ffe4a0" fill-opacity="0.35"/>
         </g>`,
 
       "魔法部": `
-        <g stroke="#e6c27a" stroke-width="1.1" fill="#171242" stroke-opacity="0.65">
-          <rect x="115" y="145" width="120" height="145"/><polygon points="110,145 175,105 240,145"/>
-          <rect x="255" y="185" width="42" height="190"/><polygon points="252,185 276,145 300,185"/><circle cx="276" cy="208" r="10"/>
-          <path d="M297 325 Q375 305 445 325 L445 355 Q375 335 297 355 Z"/>
+        <g stroke="#e2c275" stroke-width="1.1" fill="url(#archFill)" stroke-opacity="0.68">
+          <rect x="112" y="146" width="122" height="146"/><polygon points="106,146 173,104 240,146" fill="url(#roofGrad)"/>
+          <rect x="254" y="185" width="42" height="192"/><polygon points="250,185 275,144 300,185" fill="url(#roofGrad)"/><circle cx="275" cy="208" r="10"/>
+          <path d="M296 326 Q374 306 444 326 L444 356 Q374 336 296 356 Z"/>
         </g>
-        <g stroke="#e6c27a" stroke-width="1.4" fill="#1b154a">
-          <rect x="445" y="120" width="145" height="340" rx="4"/>
-          <line x1="445" y1="245" x2="590" y2="245" stroke-opacity="0.6"/>
-          <line x1="445" y1="365" x2="590" y2="365" stroke-opacity="0.6"/>
-          <circle cx="517" cy="185" r="20" fill="none" stroke="#ffe099"/><path d="M495 215 Q517 200 540 215" fill="none"/>
-          <line x1="470" y1="295" x2="565" y2="295" stroke-opacity="0.45"/><line x1="470" y1="320" x2="565" y2="320" stroke-opacity="0.45"/>
+        <g stroke="#e2c275" stroke-width="1.35" fill="url(#archFill)">
+          <rect x="444" y="118" width="150" height="346" rx="6"/>
+          <line x1="444" y1="246" x2="594" y2="246" stroke-opacity="0.55"/>
+          <line x1="444" y1="366" x2="594" y2="366" stroke-opacity="0.55"/>
+          <circle cx="519" cy="184" r="22" fill="none" stroke="#ffe4a0" stroke-width="1.2"/>
+          <path d="M494 216 Q519 198 544 216" fill="none" stroke="#ffe4a0"/>
+          <line x1="470" y1="296" x2="568" y2="296" stroke-opacity="0.42"/><line x1="470" y1="322" x2="568" y2="322" stroke-opacity="0.42"/>
         </g>`,
 
       "其他秘境": `
-        <g stroke="#e6c27a" stroke-width="1.2" fill="#181344" fill-opacity="0.88">
-          <rect x="105" y="110" width="175" height="350" rx="8"/><line x1="105" y1="275" x2="280" y2="275" stroke-opacity="0.45"/>
-          <rect x="312" y="110" width="176" height="350" rx="8"/><line x1="312" y1="225" x2="488" y2="225" stroke-opacity="0.4"/><line x1="312" y1="335" x2="488" y2="335" stroke-opacity="0.4"/>
-          <rect x="520" y="110" width="175" height="350" rx="8"/><line x1="520" y1="225" x2="695" y2="225" stroke-opacity="0.4"/><line x1="520" y1="335" x2="695" y2="335" stroke-opacity="0.4"/>
+        <g stroke="#e2c275" stroke-width="1.2" fill="url(#archFill)">
+          <rect x="102" y="108" width="178" height="354" rx="10"/>
+          <line x1="102" y1="276" x2="280" y2="276" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+          <rect x="311" y="108" width="178" height="354" rx="10"/>
+          <line x1="311" y1="226" x2="489" y2="226" stroke-opacity="0.4" stroke-dasharray="4 3"/>
+          <line x1="311" y1="338" x2="489" y2="338" stroke-opacity="0.4" stroke-dasharray="4 3"/>
+          <rect x="520" y="108" width="178" height="354" rx="10"/>
+          <line x1="520" y1="226" x2="698" y2="226" stroke-opacity="0.4" stroke-dasharray="4 3"/>
+          <line x1="520" y1="338" x2="698" y2="338" stroke-opacity="0.4" stroke-dasharray="4 3"/>
         </g>`
     };
 
     const body = scenes[region] || scenes["霍格華茲"];
-    return `${baseFrame}${body}<text x="665" y="60" text-anchor="middle" fill="#e6c27a" fill-opacity="0.65" font-size="14" font-family="IM Fell English,serif" font-style="italic">${this.esc(region)} </text>`;
+    return `${baseFrame}${body}<text x="645" y="58" text-anchor="middle" fill="#e2c275" fill-opacity="0.62" font-size="13" font-family="IM Fell English,serif" font-style="italic">${this.esc(subEn)}</text>`;
   },
 
  renderMap() {
     const regions = [...new Set(this.data.spots.map((s) => s.name.includes("－") ? s.name.split("－").at(0) : "其他秘境"))];
     if (!regions.includes(this.activeRegion)) this.activeRegion = regions.at(0) || "";
+
+    const badgeEl = document.getElementById("mapRegionBadge");
+    if (badgeEl) badgeEl.textContent = `✦ ${this.activeRegion}`;
 
     const filtered = this.data.spots.filter((s) => (s.name.includes("－") ? s.name.split("－").at(0) : "其他秘境") === this.activeRegion);
     if (!filtered.some((s) => s.id === this.activeSpotId) && filtered.length) {
@@ -1129,7 +1237,7 @@ async uploadPortrait(e) {
     }
 
     tabsEl.innerHTML = regions.map((r) => `
-      <button type="button" style="--c:#3a2e75;--t:#e6c27a" aria-pressed="${this.activeRegion === r}" onclick="app.activeRegion='${r}';app.renderMap()">
+      <button type="button" style="--c:linear-gradient(180deg,rgba(226,194,117,.24),rgba(212,175,55,.1));--t:var(--gold)" aria-pressed="${this.activeRegion === r}" onclick="app.activeRegion='${r}';app.renderMap()">
         ${this.esc(r)}
       </button>
     `).join("");
@@ -1145,7 +1253,7 @@ async uploadPortrait(e) {
     const sp = this.data.spots.find((s) => s.id === this.activeSpotId) || filtered.at(0);
     const panel = document.getElementById("spotDetail");
     if (!sp) { panel.innerHTML = `<p style="text-align:center;color:var(--muted);margin:0">尚未建立任何地圖地點。</p>`; return; }
-    panel.innerHTML = `<div class="spot-head"><div><h3>✦ ${this.esc(sp.name)} <span class="en-name fell">${this.esc(sp.enName || "")}</span></h3></div><div class="admin-only" style="gap:6px"><button class="btn btn-sm" onclick="app.openSpotModal('${sp.id}')">編輯地點</button><button class="btn btn-sm btn-danger" onclick="app.deleteSpot('${sp.id}')">刪除</button></div></div><p class="spot-desc">${this.esc(sp.desc || "")}</p><div class="snap">${(sp.photos || []).map((p, i) => { const sk = `sp_${sp.id}_${i}`; return `<figure class="pol${magicFx.isStarred(sk) ? " starred" : ""}" data-star-key="${sk}" onclick="magicFx.handlePolClick(event,'${sk}',()=>app.openSpotLightbox('${sp.id}',${i}))"><span class="pol-seal" aria-hidden="true">✦</span>${p.url ? `<img src="${p.url}" loading="lazy">` : `<div class="ph" style="--h:${p.hue || 250}">${this.esc(sp.name)}<br><small>(待上傳團拍)</small></div>`}<figcaption>${this.esc(p.caption || "")}</figcaption></figure>`; }).join("") || `<p style="color:var(--muted);font-size:14px">此地點尚無團拍照片。</p>`}</div>`;
+    panel.innerHTML = `<div class="spot-head"><div><h3>✦ ${this.esc(sp.name)} <span class="en-name fell">${this.esc(sp.enName || "")}</span></h3></div><div class="admin-only" style="gap:6px"><button class="btn btn-sm" onclick="app.openSpotModal('${sp.id}')">編輯地點</button><button class="btn btn-sm btn-danger" onclick="app.deleteSpot('${sp.id}')">刪除</button></div></div><p class="spot-desc">${this.esc(sp.desc || "")}</p><div class="snap">${(sp.photos || []).map((p, i) => { const sk = `sp_${sp.id}_${i}`; return `<figure class="pol${magicFx.isStarred(sk) ? " starred" : ""}" data-star-key="${sk}" onclick="magicFx.handlePolClick(event,'${sk}',()=>app.openSpotLightbox('${sp.id}',${i}))"><span class="pol-seal" aria-hidden="true">✦</span>${p.url ? `<img src="${p.url}" loading="lazy">` : `<div class="ph" style="--h:${p.hue || 250}">${this.esc(sp.name)}<br><small>(待上傳實拍)</small></div>`}<figcaption>${this.esc(p.caption || "")}</figcaption></figure>`; }).join("") || `<p style="color:var(--muted);font-size:14px">此地點尚無團拍照片。</p>`}</div>`;
   },
 
 openSpotLightbox(id, idx) {
