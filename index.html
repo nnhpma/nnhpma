@@ -897,7 +897,7 @@ async uploadPortrait(e) {
     const croppedDataUrl = await cropper.open(f, 3 / 4, "裁切主要半身照（3:4）");
     if (!croppedDataUrl) return;
     const prev = document.getElementById("portraitPreview");
-    prev.innerHTML = `<small style="color:var(--gold)">✦ 正在上傳至 Cloudinary...</small>`;
+    prev.innerHTML = `<small style="color:var(--gold)">✦ 正在上傳...</small>`;
     this.tempPortrait = await StorageAdapter.uploadDataUrl(croppedDataUrl, "portraits");
     prev.innerHTML = `<img src="${this.tempPortrait}" style="height:100px;border-radius:4px">`;
   },
@@ -910,7 +910,7 @@ async uploadPortrait(e) {
       const croppedDataUrl = await cropper.open(f, 1 / 1, "裁切遊戲內寫真（1:1）");
       if (!croppedDataUrl) continue;
       const grid = document.getElementById("modalPhotoGrid");
-      if (grid) grid.insertAdjacentHTML("beforebegin", `<div id="uploadHint" style="color:var(--gold);font-size:13px;margin-top:6px">✦ 正在上傳至 Cloudinary...</div>`);
+      if (grid) grid.insertAdjacentHTML("beforebegin", `<div id="uploadHint" style="color:var(--gold);font-size:13px;margin-top:6px">✦ 正在上傳...</div>`);
       try {
         const url = await StorageAdapter.uploadDataUrl(croppedDataUrl, "photos");
         this.tempPhotos.push({ url, hue: Math.floor(Math.random() * 360), caption: "" });
@@ -2360,7 +2360,7 @@ const puzzle = {
       </div>
       ${isPrivate ? `
         <div class="field">
-          <label>給小精靈的收件辨識提示（選填，方便私訊轉交序號）</label>
+          <label>收件辨識提示（選填，不會顯示在卡片上，方便小精靈判斷要轉交給誰）</label>
           <input type="text" id="fXmasHint" placeholder="例如：在暖暖群的完整名稱">
         </div>
       ` : ""}
@@ -2369,7 +2369,7 @@ const puzzle = {
         <textarea id="fXmasMsg" maxlength="80" placeholder="寫下想說的聖誕祝福...">${randomPreset}</textarea>
       </div>
       <div class="field">
-        <label>上傳照片（必填，1 張，自動壓縮並上傳 Cloudinary）</label>
+        <label>上傳照片（必填，1 張）</label>
         <input type="file" accept="image/*" onchange="xmasPost.handlePhotoPick(event)">
         <div id="xmasPhotoPreview" style="margin-top:8px;font-size:13px;color:var(--muted)">尚未選擇照片</div>
       </div>
@@ -2385,14 +2385,14 @@ const puzzle = {
     e.target.value = "";
     if (!file) return;
     const prev = document.getElementById("xmasPhotoPreview");
-    if (prev) prev.innerHTML = `<span style="color:var(--gold)">✦ 正在壓縮並上傳至 Cloudinary...</span>`;
+    if (prev) prev.innerHTML = `<span style="color:var(--gold)">✦ 正在壓縮並上傳...</span>`;
     try {
       const compressed = await compressImage(file, 1280, 0.82);
       this.draftPhoto = await StorageAdapter.uploadDataUrl(compressed, "photos");
       if (prev) prev.innerHTML = `<img src="${app.esc(this.draftPhoto)}" style="max-height:140px;border-radius:6px;border:1px solid var(--gold)">`;
     } catch (err) {
       console.error("聖誕郵筒照片上傳錯誤：", err);
-      alert("照片上傳失敗：" + (err.message || "請確認 Cloudinary 設定與網路狀態"));
+      alert("照片上傳失敗：" + (err.message || "請確認網路狀態"));
       if (prev) prev.textContent = "上傳失敗，請重新選擇";
     }
   },
