@@ -25,8 +25,8 @@
     header h1{margin:0;font:900 clamp(34px,8.5vw,58px)/1.2 "Noto Serif TC",serif;letter-spacing:.14em;color:var(--ink);text-shadow:0 2px 24px rgba(212,175,55,.32),0 0 2px rgba(255,248,230,.35)}
     header .sub{margin:8px 0 0;font-size:clamp(15px,3.8vw,20px);color:var(--gold);letter-spacing:.34em}
     header .en{margin:10px 0 0;color:var(--muted);font-size:17px}
-    /* 提案一：膠囊跟隨 + 滑動金色光條導覽列 */
-    nav{position:relative;display:inline-flex;gap:4px;justify-content:center;align-items:center;margin:24px auto 14px;padding:5px;background:rgba(13,17,28,.82);border:1px solid rgba(212,175,55,.26);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,248,230,.08);left:50%;transform:translateX(-50%);max-width:100%}
+  /* 提案一：膠囊跟隨 + 滑動金色光條導覽列（桌機穩定置中） */
+    nav{position:relative;display:flex;width:fit-content;gap:4px;justify-content:center;align-items:center;margin:24px auto 14px;padding:5px;background:rgba(13,17,28,.82);border:1px solid rgba(212,175,55,.26);border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,248,230,.08);max-width:100%}
     .nav-indicator{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:linear-gradient(180deg,rgba(226,194,117,.22),rgba(212,175,55,.1));border:1px solid rgba(226,194,117,.5);box-shadow:0 0 18px rgba(212,175,55,.22),inset 0 1px 0 rgba(255,248,225,.32);transition:transform .42s var(--ease-silky),width .42s var(--ease-silky);pointer-events:none;z-index:0}
     .nav-indicator::after{content:"";position:absolute;bottom:-1px;left:22%;right:22%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffe9a8,transparent);box-shadow:0 0 10px #e2c275}
     nav button{position:relative;z-index:1;font:inherit;cursor:pointer;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:7px 20px 8px;min-height:44px;transition:color .28s ease}
@@ -236,8 +236,8 @@ nav button.admin-only small{display:block}
       .puzzle-nav-btn{width:26px;height:26px;font-size:14px}
       .puzzle-tray{min-height:56px;gap:6px}
     }
-    @media(max-width:600px){
-  nav{display:flex;width:100%;flex-wrap:nowrap;gap:2px;padding:4px}
+   @media(max-width:600px){
+  nav{display:flex;width:100%;margin:20px auto 12px;flex-wrap:nowrap;gap:2px;padding:4px}
   nav button{flex:1 1 0;min-width:0;padding:6px 4px 7px;font-size:13px}
   nav button small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .page{padding:22px 12px 32px;border-radius:12px}
@@ -312,8 +312,9 @@ nav button.admin-only small{display:block}
 @media(max-width:600px){.back-top-btn{right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));min-width:52px;padding:6px 6px 5px;border-radius:14px}.feather-svg{width:20px;height:20px}.back-top-label{font-size:9.5px}}
 /* ✦ 聖誕雙郵筒（站長測試分頁） */
 .xmas-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}
-.xmas-tabs button{font:inherit;cursor:pointer;background:var(--paper2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:14px}
-.xmas-tabs button[aria-pressed="true"]{background:linear-gradient(180deg,#3b2b8c,#241861);border-color:var(--gold);color:var(--gold);font-weight:600}
+.xmas-tabs button{font:inherit;cursor:pointer;background:rgba(22,28,44,.75);color:var(--muted);border:1px solid rgba(212,175,55,.22);border-radius:999px;padding:7px 16px;font-size:14px;transition:transform .25s var(--ease-silky),background .25s,border-color .25s,color .25s,box-shadow .25s}
+.xmas-tabs button:hover{color:var(--ink);border-color:rgba(226,194,117,.45)}
+.xmas-tabs button[aria-pressed="true"]{background:linear-gradient(180deg,rgba(226,194,117,.22),rgba(212,175,55,.1));border-color:rgba(226,194,117,.62);color:var(--gold);font-weight:600;box-shadow:0 0 18px rgba(212,175,55,.18),inset 0 1px 0 rgba(255,248,225,.28)}
 .xmas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:24px}
 .mailbox-card{background:rgba(16,21,34,.82);border:1px solid rgba(212,175,55,.24);border-top:4px solid var(--gold);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 1px 0 rgba(255,248,230,.08)}
 .mailbox-card.private-box{border-top-color:var(--wax)}
