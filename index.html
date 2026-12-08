@@ -2437,11 +2437,10 @@ const puzzle = {
     const host = document.getElementById("xmasWorkspace");
     if (!host) return;
 
-    // 若非站長卻停留在後台子分頁，自動切回晚宴長桌展示
+// 若非站長卻停留在後台子分頁，自動切回貢獻料理與寄信
     if (!app.isAdmin && (this.subTab === "admin_public" || this.subTab === "admin_private")) {
       this.subTab = "mailboxes";
     }
-
     const hungCount = this.publicPosts.filter((p) => p.published).length;
     host.innerHTML = `
       ${app.isAdmin ? `
