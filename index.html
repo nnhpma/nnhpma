@@ -2439,7 +2439,7 @@ const puzzle = {
 
     // 若非站長卻停留在後台子分頁，自動切回晚宴長桌展示
     if (!app.isAdmin && (this.subTab === "admin_public" || this.subTab === "admin_private")) {
-      this.subTab = "tree_preview";
+      this.subTab = "mailboxes";
     }
 
     const hungCount = this.publicPosts.filter((p) => p.published).length;
@@ -2451,9 +2451,10 @@ const puzzle = {
         </div>
       ` : ""}
       <div class="xmas-tabs">
-        <button type="button" aria-pressed="${this.subTab === "tree_preview"}" onclick="xmasPost.setSubTab('tree_preview')">🍽️ 聖誕晚宴長桌（已上菜 ${hungCount}）</button>
+
         <button type="button" aria-pressed="${this.subTab === "mailboxes"}" onclick="xmasPost.setSubTab('mailboxes')">📮 貢獻料理與寄信</button>
         <button type="button" aria-pressed="${this.subTab === "redeem_test"}" onclick="xmasPost.setSubTab('redeem_test')">🔑 序號領取卡片</button>
+        <button type="button" aria-pressed="${this.subTab === "tree_preview"}" onclick="xmasPost.setSubTab('tree_preview')">🍽️ 聖誕晚宴長桌（已上菜 ${hungCount}）</button>
         ${app.isAdmin ? `
           <button type="button" aria-pressed="${this.subTab === "admin_public"}" onclick="xmasPost.setSubTab('admin_public')">🛠️ 晚宴料理後台（${this.publicPosts.length}）</button>
           <button type="button" aria-pressed="${this.subTab === "admin_private"}" onclick="xmasPost.setSubTab('admin_private')">🛠️ 私人卡片與序號（${this.privateCards.length}）</button>
