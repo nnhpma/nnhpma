@@ -780,12 +780,21 @@ data: null, isAdmin: false, activeHouse: null, activeSpotId: null, tempPhotos: [
     if (pwd === ADMIN_PASSCODE) { this.setAdmin(true); sessionStorage.setItem("magic_admin", "1"); }
     else if (pwd !== null) alert("密碼錯誤！");
   },
-  logout() { this.setAdmin(false); sessionStorage.removeItem("magic_admin"); },
+  logout() {
+    this.setAdmin(false);
+    sessionStorage.removeItem("magic_admin");
+    if (typeof xmasPost !== "undefined") {
+      xmasPost.subTab = "mailboxes";
+      xmasPost.render();
+    }
+  },
   setAdmin(f) {
     this.isAdmin = f;
     document.body.classList.toggle("is-admin", f);
     document.getElementById("adminLoginBtn").style.display = f ? "none" : "inline-block";
-
+    if (!f && typeof xmasPost !== "undefined" && (xmasPost.subTab === "admin_public" || xmasPost.subTab === "admin_private")) {
+      xmasPost.subTab = "mailboxes";
+    }
     if (typeof xmasPost !== "undefined") xmasPost.render();
   },
   async persist() { await StorageAdapter.save(this.data); this.renderAll(); },
