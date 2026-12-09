@@ -461,7 +461,40 @@ nav button.admin-only small{display:block}
       height: auto;
     }
   }
-</style>
+    @media (max-width: 768px) {
+    /* 縮小搖桿底盤與貼齊左下角，減少遮擋範圍 */
+    .joy-base,
+    .joystick-base,
+    .virtual-joystick,
+    [class*="joy"][class*="base"],
+    [class*="joystick"] {
+      width: 76px !important;
+      height: 76px !important;
+      left: 12px !important;
+      bottom: 12px !important;
+      opacity: 0.58;
+      transition: opacity 0.15s ease;
+    }
+
+    /* 按住或操作搖桿時提高透明度，方便看清操作方向 */
+    .joy-base:active,
+    .joystick-base:active,
+    .virtual-joystick:active,
+    [class*="joy"][class*="base"]:active,
+    [class*="joystick"]:active {
+      opacity: 0.9;
+    }
+
+    /* 同步縮小搖桿中間的推桿/圓點 */
+    .joy-knob,
+    .joy-stick,
+    .joystick-knob,
+    [class*="joy"][class*="knob"],
+    [class*="joy"][class*="stick"] {
+      width: 32px !important;
+      height: 32px !important;
+    }
+  }
   </style>
 </head>
 <body>
