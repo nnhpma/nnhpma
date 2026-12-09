@@ -2534,7 +2534,7 @@ const xmasPost = {
       ` : ""}
       <div class="xmas-tabs">
 
-        <button type="button" aria-pressed="${this.subTab === "mailboxes"}" onclick="xmasPost.setSubTab('mailboxes')">📮 貢獻料理與寄信</button>
+        <button type="button" aria-pressed="${this.subTab === "mailboxes"}" onclick="xmasPost.setSubTab('mailboxes')">📮 提供料理與寄信</button>
         <button type="button" aria-pressed="${this.subTab === "redeem_test"}" onclick="xmasPost.setSubTab('redeem_test')">🔑 序號領取卡片</button>
         <button type="button" aria-pressed="${this.subTab === "tree_preview"}" onclick="xmasPost.setSubTab('tree_preview')">🍽️ 聖誕晚宴長桌（已上菜 ${hungCount}）</button>
         ${app.isAdmin ? `
@@ -2565,10 +2565,10 @@ const xmasPost = {
       <div class="xmas-grid">
         <div class="mailbox-card">
           <span class="mailbox-badge">PART 1 ・ 聖誕長桌佳餚徵集</span>
-          <h3 style="margin:2px 0 4px;color:var(--gold)">🍽️ 貢獻晚宴料理</h3>
+          <h3 style="margin:2px 0 4px;color:var(--gold)">🍽️ 提供晚宴料理</h3>
           <p style="margin:0;font-size:14px;color:var(--muted)">換上你最美味的料理裝扮（火雞、薑餅人或奶油啤酒都歡迎！），照片與祝福將會端上大禮堂的聖誕長桌。</p>
           <div style="margin-top:auto;padding-top:8px">
-            <button type="button" class="btn" onclick="xmasPost.openSubmitModal('public')">貢獻晚宴料理</button>
+            <button type="button" class="btn" onclick="xmasPost.openSubmitModal('public')">提供晚宴料理</button>
           </div>
         </div>
         <div class="mailbox-card private-box">
@@ -2629,7 +2629,7 @@ const xmasPost = {
     const randomPreset = presets[Math.floor(Math.random() * presets.length)];
 
     app.showModal(`
-      <h3>${isPrivate ? "💌 投入指定對象卡片郵筒" : "🍽️ 貢獻晚宴料理"}</h3>
+      <h3>${isPrivate ? "💌 投入指定對象卡片郵筒" : "🍽️ 提供晚宴料理"}</h3>
       <div class="field-row">
         <div class="field">
           <label>寄件巫師署名（必填）</label>
@@ -2826,7 +2826,7 @@ const xmasPost = {
     body.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
         <div style="font-size:13px;color:var(--muted)">
-          ${hungList.length ? `目前長桌上已擺出 ${hungList.length} 道巫師佳餚，點擊餐盤可查看料理與祝福！` : "大禮堂的聖誕長桌已鋪好金色桌巾，正等待大家貢獻料理！"}
+          ${hungList.length ? `目前長桌上已擺出 ${hungList.length} 道巫師佳餚，點擊餐盤可查看料理與祝福！` : "大禮堂的聖誕長桌已鋪好金色桌巾，正等待大家的料理！"}
         </div>
         ${app.isAdmin ? `<button type="button" class="btn btn-sm" onclick="xmasPost.setSubTab('admin_public')">← 回到晚宴料理後台</button>` : ""}
       </div>
@@ -2879,7 +2879,7 @@ const xmasPost = {
             <p style="margin:0 0 12px;font-size:14px;line-height:1.65;color:#efeaff">${app.esc(activeDish.message)}</p>
             ${app.isAdmin ? `<button type="button" class="btn btn-sm btn-ghost" onclick="xmasPost.togglePublish('${activeDish.id}')">撤下這道料理</button>` : ""}
           ` : `
-            <p style="margin:0;font-size:14px;color:var(--muted)">${app.isAdmin ? "餐桌目前還是空的，去「晚宴料理後台」把投稿標記為「端上長桌」，就會出現在餐桌上囉！" : "晚宴佳餚正在準備中，快去「貢獻晚宴料理」分享你的聖誕美食吧！"}</p>
+            <p style="margin:0;font-size:14px;color:var(--muted)">${app.isAdmin ? "餐桌目前還是空的，去「晚宴料理後台」把投稿標記為「端上長桌」，就會出現在餐桌上囉！" : "晚宴佳餚正在準備中，快去「提供晚宴料理」分享你的聖誕美食吧！"}</p>
           `}
         </div>
       </div>
