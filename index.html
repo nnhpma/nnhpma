@@ -495,6 +495,73 @@ nav button.admin-only small{display:block}
       height: 32px !important;
     }
   }
+    /* ✦ 手機端優化：「提供料理與寄信」雙郵筒與投稿視窗 */
+@media (max-width: 640px) {
+  /* 1. 雙郵筒卡片：改為單欄滿版堆疊，不再擠成細長兩條 */
+  .xmas-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .mailbox-card {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+  .mailbox-card h3 {
+    font-size: 18px;
+  }
+  .mailbox-card p {
+    font-size: 13.5px !important;
+    line-height: 1.6;
+  }
+  .mailbox-card .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 2. 投稿彈窗表單：避免兩欄欄位過窄、文字被切斷 */
+  #editorContent .field-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  #editorContent .field {
+    margin-bottom: 10px;
+  }
+  #editorContent .field label {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  #editorContent .field input[type="text"],
+  #editorContent .field textarea {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  #editorContent .field textarea {
+    min-height: 62px; /* 縮小預設高度，減少視窗垂直長度 */
+  }
+
+  /* 3. 私人卡片預覽與色票列緊湊化 */
+  #xmasDraftSwatchBar {
+    gap: 10px;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+  }
+  #xmasDraftSwatchBar .swatch-circle {
+    width: 24px;
+    height: 24px;
+  }
+  #xmasDraftThemeCard {
+    padding: 12px 14px;
+  }
+  #xmasDraftThemeCard .xmas-card-body {
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin: 6px 0;
+  }
+  #xmasPhotoPreview img {
+    max-height: 96px !important;
+  }
+}
   </style>
 </head>
 <body>
