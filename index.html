@@ -22,23 +22,6 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@1&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
-  @media (max-width: 768px) {
-  .xmas-tree-stage {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 12px;
-  }
-  .feast-3d-box {
-    aspect-ratio: 4 / 3;
-    min-height: 240px;
-  }
-  .tree-side-panel {
-    padding: 14px;
-  }
-  .tree-side-panel img {
-    max-height: 170px;
-  }
-}
   <style>
 .feast-3d-box{position:relative;width:100%;aspect-ratio:16/11;min-height:320px;border-radius:12px;overflow:hidden;border:1.5px solid rgba(226,194,117,.45);background:#090d18;box-shadow:0 16px 36px rgba(0,0,0,.75),inset 0 0 28px rgba(0,0,0,.75);touch-action:none;user-select:none}
 .feast-3d-canvas{width:100%;height:100%;display:block;cursor:pointer}
@@ -450,6 +433,35 @@ nav button.admin-only small{display:block}
 .feast-mode-pill{padding:6px 14px;border-radius:999px;border:1px solid rgba(226,194,117,.32);background:rgba(16,22,38,.72);color:var(--muted);font:inherit;font-size:13px;cursor:pointer;transition:all .2s ease}
 .feast-mode-pill:hover{color:var(--ink);border-color:rgba(226,194,117,.55)}
 .feast-mode-pill.active{color:#181204;background:linear-gradient(180deg,#f0d48a,#cfa442);border-color:#ffe7a3;font-weight:700;box-shadow:0 0 14px rgba(226,194,117,.35)}
+@media (max-width: 768px) {
+    .xmas-tree-stage,
+    .feast-stage,
+    .tree-preview-wrap {
+      display: flex !important;
+      flex-direction: column !important;
+      grid-template-columns: 1fr !important;
+      gap: 14px;
+    }
+    .feast-3d-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 240px;
+    }
+    .tree-side-panel,
+    .feast-side-card,
+    .feast-side-panel {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .tree-side-panel img,
+    .feast-side-card img {
+      max-width: 100%;
+      max-height: 170px;
+      height: auto;
+    }
+  }
+</style>
   </style>
 </head>
 <body>
