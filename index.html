@@ -2912,12 +2912,24 @@ stopFeastGame() {
             cloudMsg = "\n（注意：雲端寫入未成功，目前已先存於本機：" + (fbErr.code || fbErr.message) + "）";
           }
         }
-        app.closeModal();
-     this.subTab = app.isAdmin ? "admin_private" : "mailboxes";
-     this.render();
-     alert(app.isAdmin
-       ? `💌 私人卡片已投遞！\n系統產生序號：${code}${cloudMsg}`
-       : `💌 小精靈已收下你的專屬卡片！\n系統已生成專屬領卡序號，將由聖誕小精靈協助轉交給「${extra}」喔！`);
+   this.subTab = app.isAdmin ? "admin_private" : "mailboxes";
+        this.render();
+        app.showModal(`
+          <h3>💌 私人卡片已投遞成功！</h3>
+          <p style="font-size:14px;color:var(--muted);margin:0 0 12px">
+            小精靈已收下你要送給「<strong style="color:var(--ink)">${app.esc(extra)}</strong>」的專屬卡片！以下為本次生成的領卡序號，你可以先複製並前往「序號領取卡片」測試開信效果：
+          </p>
+          <div style="background:rgba(10,14,24,.92);border:1.5px dashed var(--gold);border-radius:10px;padding:14px;text-align:center;margin-bottom:12px">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:4px">專屬領卡序號</div>
+            <div style="font:700 20px/1.3 monospace;color:var(--gold);letter-spacing:.08em;user-select:all">${app.esc(code)}</div>
+            <button type="button" class="btn btn-sm" style="margin-top:10px" onclick="navigator.clipboard?.writeText('${code}');this.textContent='✓ 已複製序號！'">📋 複製序號</button>
+          </div>
+          ${app.isAdmin ? `<p style="font-size:12px;color:var(--muted);margin:0 0 8px;white-space:pre-line">${app.esc(cloudMsg.trim())}</p>` : ""}
+          <div class="modal-footer" style="justify-content:center;flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" onclick="app.closeModal()">完成關閉</button>
+            <button type="button" class="btn" onclick="app.closeModal();xmasPost.goRedeemWithCode('${code}')">🔑 立即前往測試拆信 →</button>
+          </div>
+        `);
       } else {
         const id = "xpub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
         const record = {
