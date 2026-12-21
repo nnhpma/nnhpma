@@ -573,9 +573,130 @@ nav button.admin-only small{display:block}
     line-height: 1.5;
     margin: 6px 0;
   }
-  #xmasPhotoPreview img {
+ #xmasPhotoPreview img {
     max-height: 96px !important;
   }
+}
+
+/* ✦ 手機端全站緊湊化與防遮擋優化 */
+@media (max-width: 640px) {
+  /* 1. 標題與主導覽列瘦身 */
+  .book { padding: 12px 8px 48px; }
+  header { padding: 14px 4px 6px; }
+  header .sub { margin-top: 4px; letter-spacing: .24em; }
+  header .en { display: none; }
+  nav { margin: 14px auto 10px; padding: 3px; gap: 2px; }
+  nav button { padding: 6px 4px; min-height: 36px; font-size: 13px; }
+  nav button small { display: none !important; }
+  h2 { font-size: 21px; }
+  .orn { margin-bottom: 14px; width: 130px; }
+
+  /* 2. 扁平化卡片內距，釋放水平空間 */
+  .page { padding: 16px 10px 24px; border-radius: 12px; }
+  .page::before { inset: 5px; border-radius: 8px; }
+  .event { margin-bottom: 20px; padding: 14px 12px 16px; }
+  .event h3 { font-size: 18px; }
+  .event p { font-size: 14px; margin: 6px 0 12px; }
+  .pol { padding: 5px 5px 20px; transform: rotate(var(--r, -0.8deg)); }
+  .pol:nth-child(2n) { --r: 0.9deg; }
+  .pol:nth-child(3n) { --r: -1deg; }
+  .pol figcaption { font-size: 11px; bottom: 3px; left: 5px; right: 5px; }
+
+  /* 3. 功能按鈕雙欄並排 ＆ 四學院單行 4 格 */
+  .mobile-dual-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0 0 14px !important;
+    width: 100%;
+  }
+  .mobile-dual-actions .oracle-btn,
+  .mobile-dual-actions .timeturner-btn,
+  .mobile-dual-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 7px 8px;
+    font-size: 12.5px;
+    border-radius: 999px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .mobile-dual-actions .orb-mini { width: 20px; height: 20px; }
+  .mobile-dual-actions .tt-icon { font-size: 14px; }
+
+  #houseTabs.house {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  #houseTabs.house button {
+    padding: 5px 2px;
+    min-height: 34px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  #houseTabs.house button .fell { display: none; }
+
+  /* 4. 聖誕子分頁橫向不折行 */
+  .xmas-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    gap: 6px;
+  }
+  .xmas-tabs::-webkit-scrollbar { display: none; }
+  .xmas-tabs button { flex-shrink: 0; padding: 5px 12px; font-size: 12.5px; }
+
+  /* 5. 3D 晚宴與地圖控制項縮小，減少畫面遮擋 */
+  .feast-mode-bar { gap: 6px; margin-bottom: 8px; }
+  .feast-mode-pill { padding: 4px 10px; font-size: 12px; }
+  .feast-hud-top { top: 7px; left: 7px; right: 7px; gap: 4px; }
+  .feast-hud-badge { padding: 3px 8px; font-size: 10.5px; }
+  .feast-joy-base {
+    width: 68px !important;
+    height: 68px !important;
+    left: 10px !important;
+    bottom: 10px !important;
+    opacity: 0.52;
+  }
+  .feast-joy-knob {
+    width: 28px !important;
+    height: 28px !important;
+    margin-left: -14px !important;
+    margin-top: -14px !important;
+  }
+  .feast-action-btn {
+    right: 10px;
+    bottom: 12px;
+    padding: 7px 12px;
+    font-size: 11.5px;
+  }
+  .map-controls { top: 8px; right: 8px; gap: 4px; }
+  .map-controls button { width: 26px; height: 26px; font-size: 13px; }
+  .pin span { font-size: 9px; padding: 1px 4px; opacity: 0.78; }
+
+  /* 6. 回到頂端按鈕改為純羽毛小圓鈕 ＆ 燈箱按鈕縮小 */
+  .back-top-btn {
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    min-width: 38px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    opacity: 0.85;
+  }
+  .back-top-label { display: none; }
+  .feather-svg { width: 18px; height: 18px; }
+  .lb-close, .lb-prev, .lb-next { width: 34px; height: 34px; font-size: 18px; }
+  .lb-close { top: 12px; right: 12px; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
 }
   </style>
 </head>
@@ -610,10 +731,10 @@ nav button.admin-only small{display:block}
     <p class="lead fell"></p>
     <svg class="orn" viewBox="0 0 160 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h60M98 6h60"/><path d="M80 1l5 5-5 5-5-5z" fill="currentColor"/><circle cx="68" cy="6" r="2"/><circle cx="92" cy="6" r="2"/></svg>
     <div class="section-toolbar admin-only"><button class="btn" onclick="app.openEventModal()">＋ 新增活動紀錄</button></div>
-   <div class="timeturner-wrap" style="gap:10px;flex-wrap:wrap;align-items:center">
+   <div class="timeturner-wrap mobile-dual-actions" style="gap:10px;flex-wrap:wrap;align-items:center">
       <button type="button" class="timeturner-btn" id="timeTurnerBtn" onclick="timeTurner.open()">
         <span class="tt-icon" aria-hidden="true">⏳</span>
-        <span>✦ 時光器：隨機回顧一場活動</span>
+        <span>時光器回顧</span>
       </button>
       <button type="button" class="btn" onclick="puzzle.openPicker()">🧩 活動照片拼圖</button>
     </div>
@@ -624,14 +745,12 @@ nav button.admin-only small{display:block}
     <p class="lead fell"></p>
     <svg class="orn" viewBox="0 0 160 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 6h60M98 6h60"/><path d="M80 1l5 5-5 5-5-5z" fill="currentColor"/><circle cx="68" cy="6" r="2"/><circle cx="92" cy="6" r="2"/></svg>
     <div class="section-toolbar admin-only"><button class="btn" onclick="app.openWizardModal()">＋ 新增巫師檔案</button></div>
-    <div class="oracle-trigger-wrap">
+   <div class="oracle-trigger-wrap mobile-dual-actions" style="gap:10px;flex-wrap:wrap">
       <button type="button" class="oracle-btn" onclick="oracle.open()">
         <span class="orb-mini" aria-hidden="true"></span>
-        <span>✦ 測測你今日的幸運巫師夥伴</span>
+        <span>測測今日幸運巫師</span>
       </button>
-    </div>
-    <div style="display:flex;justify-content:center;margin:-10px 0 20px">
-      <button type="button" class="btn" onclick="selfWizard.openCreateModal()">✦ 建立我的巫師檔案</button>
+      <button type="button" class="btn" style="border-radius:999px;padding:10px 22px" onclick="selfWizard.openCreateModal()">✦ 建立我的巫師檔案</button>
     </div>
     <div class="house" id="houseTabs"></div>
     <div class="cards" id="wizardCards"></div>
@@ -1640,12 +1759,17 @@ const mapCtrl = {
 };
 
 const lb = {
-  items: [], idx: 0,
+  items: [], idx: 0, touchX: 0,
   open(items, idx = 0) { this.items = items; this.idx = idx; this.render(); document.getElementById("lightbox").classList.add("open"); },
   close() { document.getElementById("lightbox").classList.remove("open"); },
   step(d) { if (this.items.length) { this.idx = (this.idx + d + this.items.length) % this.items.length; this.render(); } },
   render() { const it = this.items.at(this.idx); if (!it) return; document.getElementById("lbImg").src = it.url; document.getElementById("lbCap").innerHTML = `<strong>${app.esc(it.title)}</strong><small>${app.esc(it.sub)}（${this.idx + 1} / ${this.items.length}）</small>`; }
 };
+document.getElementById("lightbox")?.addEventListener("touchstart", (e) => { lb.touchX = e.changedTouches[0].clientX; }, { passive: true });
+document.getElementById("lightbox")?.addEventListener("touchend", (e) => {
+  const dx = e.changedTouches[0].clientX - lb.touchX;
+  if (Math.abs(dx) > 42) lb.step(dx < 0 ? 1 : -1);
+}, { passive: true });
 const cropper = {
   resolve: null, ratio: 1, imgEl: null, boxEl: null, frameEl: null,
   rect: { x: 0, y: 0, w: 100, h: 100 }, mode: null, start: { x: 0, y: 0, rx: 0, ry: 0, rw: 0, rh: 0 },
@@ -4443,9 +4567,10 @@ window.addEventListener("DOMContentLoaded", () => { mapCtrl.init(); magicFx.init
             : "🍴 靠近餐盤查看";
         }
         if (hintEl) {
+          const isMobileView = window.innerWidth <= 640;
           hintEl.textContent = nearest
-            ? `✨ 靠近佳餚：${nearest.post.caption || "晚宴料理"}（${nearest.post.sender}）`
-            : "3D 大廳：WASD / 方向鍵 / 搖桿走動，點擊餐盤也可前往";
+            ? `✨ ${nearest.post.caption || "晚宴料理"}（${nearest.post.sender}）`
+            : (isMobileView ? "拖曳左下搖桿走動・點擊餐盤查看" : "3D 大廳：WASD / 方向鍵 / 搖桿走動，點擊餐盤也可前往");
         }
 
         // 攝影機平滑跟隨與防穿牆
