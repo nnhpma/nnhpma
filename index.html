@@ -335,7 +335,7 @@ nav button.admin-only small{display:block}
 .feather-svg{width:22px;height:22px;display:block;filter:drop-shadow(0 0 6px rgba(230,194,122,.6));transition:transform .25s ease}
 .back-top-label{font:600 10px/1.2 "Noto Serif TC",serif;color:var(--gold);letter-spacing:.02em;white-space:nowrap}
 @media(max-width:600px){.back-top-btn{right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));min-width:52px;padding:6px 6px 5px;border-radius:14px}.feather-svg{width:20px;height:20px}.back-top-label{font-size:9.5px}}
-/* ✦ 聖誕雙郵筒（站長測試分頁） */
+/* ✦ 聖誕雙郵筒（測試分頁） */
 .xmas-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}
 .xmas-tabs button{font:inherit;cursor:pointer;background:rgba(22,28,44,.75);color:var(--muted);border:1px solid rgba(212,175,55,.22);border-radius:999px;padding:7px 16px;font-size:14px;transition:transform .25s var(--ease-silky),background .25s,border-color .25s,color .25s,box-shadow .25s}
 .xmas-tabs button:hover{color:var(--ink);border-color:rgba(226,194,117,.45)}
@@ -717,12 +717,12 @@ nav button.admin-only small{display:block}
   </header>
 
   <div class="admin-bar">
-    <div><strong>✦ 站長管理模式已啟動</strong><span id="storageBadge" style="font-size:13px;color:var(--muted);margin-left:8px;">連線檢查中...</span></div>
+    <div><strong>✦ 管理模式已啟動</strong><span id="storageBadge" style="font-size:13px;color:var(--muted);margin-left:8px;">連線檢查中...</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-sm" onclick="app.exportBackup()">匯出資料備份</button>
       <button class="btn btn-sm" onclick="document.getElementById('importFile').click()">匯入備份</button>
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="app.importBackup(event)">
-      <button class="btn btn-sm btn-ghost" onclick="app.logout()">登出站長</button>
+      <button class="btn btn-sm btn-ghost" onclick="app.logout()">登出管理模式</button>
     </div>
   </div>
 
@@ -832,7 +832,7 @@ nav button.admin-only small{display:block}
   <footer>
     <p class="fell" style="margin:0">Every photograph holds a trace of magic.</p>
     <p style="margin:4px 0 0;font-size:13px">魔法相簿～暖暖拍照小天地</p>
-    <button type="button" class="admin-trigger" id="adminLoginBtn" onclick="app.promptLogin()">✦ 站長管理入口</button>
+    <button type="button" class="admin-trigger" id="adminLoginBtn" onclick="app.promptLogin()">✦ 管理入口</button>
   </footer>
 </div>
 
@@ -1128,7 +1128,7 @@ data: null, isAdmin: false, activeHouse: null, activeSpotId: null, tempPhotos: [
     this.renderAll();
   },
   promptLogin() {
-    const pwd = prompt("請輸入站長管理密碼：");
+    const pwd = prompt("請輸入管理密碼：");
     if (pwd === ADMIN_PASSCODE) { this.setAdmin(true); sessionStorage.setItem("magic_admin", "1"); }
     else if (pwd !== null) alert("密碼錯誤！");
   },
