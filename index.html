@@ -712,7 +712,7 @@ nav button.admin-only small{display:block}
       <button role="tab" aria-selected="true" data-p="b">巫師檔案<small>Wizard Files</small></button>
       <button role="tab" aria-selected="false" data-p="a">活動紀錄<small>Events</small></button>
       <button role="tab" aria-selected="false" data-p="c">校園巡禮<small>Magic Tour</small></button>
-      <button role="tab" aria-selected="false" data-p="xmas">聖誕活動<small>Xmas</small></button>
+      <button role="tab" aria-selected="false" class="admin-only" data-p="xmas">聖誕活動<small>Xmas</small></button>
     </nav>
   </header>
 
@@ -1140,14 +1140,21 @@ data: null, isAdmin: false, activeHouse: null, activeSpotId: null, tempPhotos: [
       xmasPost.render();
     }
   },
-  setAdmin(f) {
+ setAdmin(f) {
     this.isAdmin = f;
     document.body.classList.toggle("is-admin", f);
     document.getElementById("adminLoginBtn").style.display = f ? "none" : "inline-block";
-    if (!f && typeof xmasPost !== "undefined" && (xmasPost.subTab === "admin_public" || xmasPost.subTab === "admin_private")) {
-      xmasPost.subTab = "mailboxes";
+    if (!f) {
+      if (typeof xmasPost !== "undefined") {
+        xmasPost.stopFeastGame();
+        xmasPost.subTab = "mailboxes";
+      }
+      if (document.getElementById("xmas")?.classList.contains("on")) {
+        document.querySelector('nav button[data-p="b"]')?.click();
+      }
     }
     if (typeof xmasPost !== "undefined") xmasPost.render();
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
   },
   async persist() { await StorageAdapter.save(this.data); this.renderAll(); },
   renderAll() { this.renderEvents(); this.renderHouses(); this.renderWizards(); this.renderMap(); },
